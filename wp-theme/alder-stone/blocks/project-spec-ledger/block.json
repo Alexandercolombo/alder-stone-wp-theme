@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alder-stone/project-spec-ledger",
+	"version": "1.0.0",
+	"title": "Project Spec Ledger",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Displays structured commercial project specifications (sector, square footage, schedule, structural system, and delivery model) in a hairline architectural ledger.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"ledgerTitle": {
+			"type": "string",
+			"default": "Project Specification Ledger"
+		},
+		"projectCode": {
+			"type": "string",
+			"default": ""
+		},
+		"sector": {
+			"type": "string",
+			"default": ""
+		},
+		"squareFootage": {
+			"type": "string",
+			"default": ""
+		},
+		"schedule": {
+			"type": "string",
+			"default": ""
+		},
+		"structuralSystem": {
+			"type": "string",
+			"default": ""
+		},
+		"deliveryMethod": {
+			"type": "string",
+			"default": ""
+		},
+		"locationRegion": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"textdomain": "alder-stone",
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

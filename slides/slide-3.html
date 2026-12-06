@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=1600, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+	<title>Alder &amp; Stone Builders | Slide 3: Technical Architecture &amp; Comparison</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--ground: #F2F0EC;
+			--surface: #FDFCFA;
+			--ink: #151718;
+			--muted: #4A4E52;
+			--accent: #B84A27;
+			--hairline: #D5D0C7;
+		}
+		*, *::before, *::after { box-sizing: border-box; }
+		html, body {
+			margin: 0;
+			padding: 0;
+			width: 1600px;
+			height: 1200px;
+			overflow: hidden;
+			background: var(--ground);
+			color: var(--ink);
+			font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+		::selection { background: var(--accent); color: var(--surface); }
+		.slide {
+			width: 1600px;
+			height: 1200px;
+			padding: 72px;
+			display: grid;
+			grid-template-rows: auto 1fr auto auto;
+			gap: 28px;
+			overflow: hidden;
+		}
+		.head {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-end;
+			padding-bottom: 22px;
+			border-bottom: 1px solid var(--hairline);
+			gap: 28px;
+		}
+		.head h1 {
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 40px;
+			line-height: 1.05;
+			letter-spacing: -0.025em;
+			margin: 0;
+		}
+		.head__sub {
+			font-size: 19px;
+			color: var(--muted);
+			margin: 10px 0 0;
+		}
+		.head__right {
+			text-align: right;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 13px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--muted);
+			line-height: 1.75;
+		}
+		.head__tag { color: var(--accent); font-weight: 500; }
+
+		/* Comparison Matrix Table */
+		.matrix {
+			background: var(--surface);
+			border: 1px solid var(--hairline);
+			border-radius: 2px;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+		}
+		.matrix table {
+			width: 100%;
+			height: 100%;
+			border-collapse: collapse;
+			table-layout: fixed;
+		}
+		.matrix th {
+			text-align: left;
+			padding: 18px 24px;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 12px;
+			font-weight: 500;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			border-bottom: 1px solid var(--hairline);
+			background: #F7F5F0;
+		}
+		.matrix th:nth-child(1) { width: 22%; color: var(--muted); border-right: 1px solid var(--hairline); }
+		.matrix th:nth-child(2) { width: 37%; color: var(--muted); border-right: 1px solid var(--hairline); }
+		.matrix th:nth-child(3) { width: 41%; color: var(--surface); background: var(--ink); }
+
+		.matrix td {
+			padding: 18px 24px;
+			font-size: 15px;
+			line-height: 1.45;
+			border-bottom: 1px solid var(--hairline);
+			vertical-align: middle;
+		}
+		.matrix tr:last-child td { border-bottom: 0; }
+		.matrix td:nth-child(1) {
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 16px;
+			color: var(--ink);
+			border-right: 1px solid var(--hairline);
+			background: #FAF8F4;
+		}
+		.matrix td:nth-child(2) {
+			color: var(--muted);
+			border-right: 1px solid var(--hairline);
+		}
+		.matrix td:nth-child(3) {
+			color: var(--ink);
+			font-weight: 500;
+			background: var(--surface);
+		}
+		.badge-ok {
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			background: var(--accent);
+			margin-right: 10px;
+			vertical-align: middle;
+		}
+		.badge-legacy {
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			border: 1px solid #9A958B;
+			margin-right: 10px;
+			vertical-align: middle;
+		}
+
+		/* Architecture Pipeline SVG Box */
+		.pipeline {
+			background: var(--surface);
+			border: 1px solid var(--hairline);
+			border-radius: 2px;
+			padding: 24px 28px;
+		}
+		.pipeline__head {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			margin-bottom: 18px;
+		}
+		.pipeline__title {
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 20px;
+			margin: 0;
+		}
+		.pipeline__meta {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--accent);
+		}
+
+		.foot-bar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding-top: 14px;
+			border-top: 1px solid var(--hairline);
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 12px;
+			color: var(--muted);
+		}
+	</style>
+</head>
+<body>
+	<main class="slide">
+		<header class="head">
+			<div>
+				<h1>Legacy WPBakery vs. Custom Block Theme</h1>
+				<p class="head__sub">Architectural comparison of page-builder bloat against a native WordPress 6.6+ block theme</p>
+			</div>
+			<div class="head__right">
+				<div class="head__tag">Concept Portfolio Specimen · 03 / 03</div>
+				<div>Conditional Enqueue · Staging-First Cutover · 301 Hygiene</div>
+			</div>
+		</header>
+
+		<section class="matrix">
+			<table>
+				<thead>
+					<tr>
+						<th>Dimension</th>
+						<th>Legacy WPBakery Site</th>
+						<th>Alder &amp; Stone Block Theme</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Content Markup</td>
+						<td><span class="badge-legacy"></span>Nested [vc_row] and [vc_column] shortcodes locked to plugin updates</td>
+						<td><span class="badge-ok"></span>Clean WordPress block comments plus typed as_project post meta</td>
+					</tr>
+					<tr>
+						<td>Front-End Scripts</td>
+						<td><span class="badge-legacy"></span>Global CSS and JS bundles injected across every route</td>
+						<td><span class="badge-ok"></span>Block-level wp_enqueue_script(); zero motion JS on static pages</td>
+					</tr>
+					<tr>
+						<td>Design Tokens</td>
+						<td><span class="badge-legacy"></span>Ad-hoc inline margins and arbitrary color overrides per page</td>
+						<td><span class="badge-ok"></span>Locked theme.json v3 palette, fluid type scale, and 2px radii</td>
+					</tr>
+					<tr>
+						<td>Motion &amp; A11y</td>
+						<td><span class="badge-legacy"></span>Heavy animation addons ignoring user accessibility settings</td>
+						<td><span class="badge-ok"></span>Subtle IntersectionObserver + optional GSAP honoring reduced motion</td>
+					</tr>
+					<tr>
+						<td>PHP &amp; Security</td>
+						<td><span class="badge-legacy"></span>Mixed legacy templates and unescaped meta field queries</td>
+						<td><span class="badge-ok"></span>PHP 8.1+ strict_types, esc_html(), esc_attr(), wp_kses_post()</td>
+					</tr>
+					<tr>
+						<td>Launch Cutover</td>
+						<td><span class="badge-legacy"></span>Live production edits risking broken project URLs and SEO loss</td>
+						<td><span class="badge-ok"></span>Staging-first build, 301 redirect map, zero-downtime handover</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="pipeline">
+			<div class="pipeline__head">
+				<h2 class="pipeline__title">Staging-First Migration &amp; Zero-Downtime Handover Flow</h2>
+				<span class="pipeline__meta">5-Stage Cutover Protocol</span>
+			</div>
+			<svg viewBox="0 0 1400 132" width="1400" height="132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-stage WordPress migration flow from WPBakery audit to zero-downtime handover">
+				<!-- Connector lines -->
+				<line x1="252" y1="66" x2="292" y2="66" stroke="#B84A27" stroke-width="2"/>
+				<polygon points="292,66 283,61 283,71" fill="#B84A27"/>
+				<line x1="538" y1="66" x2="578" y2="66" stroke="#B84A27" stroke-width="2"/>
+				<polygon points="578,66 569,61 569,71" fill="#B84A27"/>
+				<line x1="824" y1="66" x2="864" y2="66" stroke="#B84A27" stroke-width="2"/>
+				<polygon points="864,66 855,61 855,71" fill="#B84A27"/>
+				<line x1="1110" y1="66" x2="1150" y2="66" stroke="#B84A27" stroke-width="2"/>
+				<polygon points="1150,66 1141,61 1141,71" fill="#B84A27"/>
+
+				<!-- Step 1 -->
+				<rect x="2" y="14" width="250" height="104" fill="#F2F0EC" stroke="#D5D0C7" stroke-width="1.5"/>
+				<text x="20" y="42" fill="#B84A27" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">01 / AUDIT</text>
+				<text x="20" y="68" fill="#151718" font-family="Syne, sans-serif" font-weight="700" font-size="16">URL &amp; Shortcode Map</text>
+				<text x="20" y="94" fill="#4A4E52" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Catalog legacy slugs and CPT fields</text>
+
+				<!-- Step 2 -->
+				<rect x="292" y="14" width="246" height="104" fill="#F2F0EC" stroke="#D5D0C7" stroke-width="1.5"/>
+				<text x="310" y="42" fill="#B84A27" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">02 / STAGING</text>
+				<text x="310" y="68" fill="#151718" font-family="Syne, sans-serif" font-weight="700" font-size="16">FSE Theme &amp; Blocks</text>
+				<text x="310" y="94" fill="#4A4E52" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Build theme.json v3 + 4 PHP blocks</text>
+
+				<!-- Step 3 -->
+				<rect x="578" y="14" width="246" height="104" fill="#F2F0EC" stroke="#D5D0C7" stroke-width="1.5"/>
+				<text x="596" y="42" fill="#B84A27" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">03 / MIGRATE</text>
+				<text x="596" y="68" fill="#151718" font-family="Syne, sans-serif" font-weight="700" font-size="16">Clean Content Import</text>
+				<text x="596" y="94" fill="#4A4E52" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Strip [vc_*] tags + fallback guards</text>
+
+				<!-- Step 4 -->
+				<rect x="864" y="14" width="246" height="104" fill="#F2F0EC" stroke="#D5D0C7" stroke-width="1.5"/>
+				<text x="882" y="42" fill="#B84A27" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">04 / VERIFY</text>
+				<text x="882" y="68" fill="#151718" font-family="Syne, sans-serif" font-weight="700" font-size="16">301 &amp; A11y Checks</text>
+				<text x="882" y="94" fill="#4A4E52" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Validate redirects and reduced motion</text>
+
+				<!-- Step 5 -->
+				<rect x="1150" y="14" width="248" height="104" fill="#151718" stroke="#151718" stroke-width="1.5"/>
+				<text x="1168" y="42" fill="#E28564" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">05 / LAUNCH</text>
+				<text x="1168" y="68" fill="#FDFCFA" font-family="Syne, sans-serif" font-weight="700" font-size="16">Zero-Downtime Cutover</text>
+				<text x="1168" y="94" fill="#D5D0C7" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Swap production + editor walkthrough</text>
+			</svg>
+		</section>
+
+		<footer class="foot-bar">
+			<span>Concept build for a fictional commercial builder (Alder &amp; Stone Builders).</span>
+			<span>Zero External Runtime Dependencies · Automated Verification Included</span>
+		</footer>
+	</main>
+</body>
+</html>

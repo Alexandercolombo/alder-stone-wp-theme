@@ -1,0 +1,174 @@
+/* Alder & Stone Custom Gutenberg Block Styles */
+
+.as-spec-ledger {
+	background-color: #FDFCFA;
+	border: 1px solid #D5D0C7;
+	border-radius: 2px;
+	margin: 2.5rem 0;
+}
+
+.as-spec-ledger__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	padding: 1rem 1.5rem;
+	border-bottom: 1px solid #D5D0C7;
+	background-color: #F2F0EC;
+}
+
+.as-spec-ledger__title {
+	font-family: "Syne", sans-serif;
+	font-size: 1rem;
+	font-weight: 700;
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.as-spec-ledger__code {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 0.75rem;
+	color: #B84A27;
+	letter-spacing: 0.08em;
+}
+
+.as-spec-ledger__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	margin: 0;
+}
+
+.as-spec-ledger__cell {
+	padding: 1.25rem 1.5rem;
+	border-right: 1px solid #D5D0C7;
+	border-bottom: 1px solid #D5D0C7;
+}
+
+.as-spec-ledger__label {
+	display: block;
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #4A4E52;
+	margin-bottom: 0.45rem;
+}
+
+.as-spec-ledger__value {
+	font-family: "IBM Plex Sans", sans-serif;
+	font-size: 1.0625rem;
+	font-weight: 600;
+	color: #151718;
+	margin: 0;
+}
+
+/* Phase Timeline Block */
+.as-phase-timeline {
+	margin: 3rem 0;
+	border-top: 1px solid #D5D0C7;
+	padding-top: 2rem;
+}
+
+.as-phase-timeline__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	border-top: 1px solid #D5D0C7;
+	border-left: 1px solid #D5D0C7;
+	list-style: none;
+	padding: 0;
+	margin: 1.5rem 0 0;
+}
+
+.as-phase-timeline__step {
+	padding: 1.75rem 1.5rem;
+	background-color: #FDFCFA;
+	border-right: 1px solid #D5D0C7;
+	border-bottom: 1px solid #D5D0C7;
+}
+
+.as-phase-timeline__index {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 0.8125rem;
+	color: #B84A27;
+	letter-spacing: 0.08em;
+	margin-right: 0.5rem;
+}
+
+.as-phase-timeline__heading {
+	font-family: "Syne", sans-serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin: 0 0 0.5rem;
+}
+
+.as-phase-timeline__summary {
+	margin: 0.75rem 0 1rem;
+	color: #4A4E52;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+.as-phase-timeline__meta {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 0.75rem;
+	color: #151718;
+	padding-top: 0.875rem;
+	border-top: 1px solid #D5D0C7;
+}
+
+/* Sector Showcase Grid */
+.as-sector-showcase__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+.as-project-card {
+	background-color: #FDFCFA;
+	border: 1px solid #D5D0C7;
+	border-radius: 2px;
+	display: flex;
+	flex-direction: column;
+}
+
+.as-project-card__media {
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background-color: #E6E2DA;
+	border-bottom: 1px solid #D5D0C7;
+	display: block;
+}
+
+.as-project-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.as-project-card__body {
+	padding: 1.5rem;
+}
+
+/* Scope Estimator Block */
+.as-scope-estimator {
+	background-color: #FDFCFA;
+	border: 1px solid #D5D0C7;
+	border-radius: 2px;
+	padding: 2rem;
+	margin: 3rem 0;
+}
+
+.as-scope-estimator__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.as-project-card__media img {
+		transition: none !important;
+		transform: none !important;
+	}
+}

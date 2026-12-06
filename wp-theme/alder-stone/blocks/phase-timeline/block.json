@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alder-stone/phase-timeline",
+	"version": "1.0.0",
+	"title": "Construction Phase Timeline",
+	"category": "widgets",
+	"icon": "chart-line",
+	"description": "Four-stage commercial construction timeline covering pre-construction, permitting, structural execution, and commissioning handover.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Four-Stage Delivery Discipline"
+		},
+		"phases": {
+			"type": "array",
+			"default": [
+				{
+					"code": "01",
+					"title": "Pre-Construction",
+					"duration": "Weeks 1 to 6",
+					"summary": "Geotechnical verification, BIM clash coordination, open-book subcontractor bidding, and early procurement of long-lead structural steel and switchgear.",
+					"gate": "GMP Lock & Site Mobilization"
+				},
+				{
+					"code": "02",
+					"title": "Permitting & Sitework",
+					"duration": "Weeks 7 to 14",
+					"summary": "Municipal plan check resolution, utility trenching, mass grading, and drilled-pier foundation pours engineered for desert soils.",
+					"gate": "Foundation Inspection Sign-Off"
+				},
+				{
+					"code": "03",
+					"title": "Structural & Envelope",
+					"duration": "Months 4 to 11",
+					"summary": "Board-formed architectural concrete cores, steel truss erection, thermally broken curtain-wall glazing, and kiln-fired masonry screens.",
+					"gate": "Weather-Tight Dry-In Milestone"
+				},
+				{
+					"code": "04",
+					"title": "Commissioning & Handover",
+					"duration": "Months 12 to 14",
+					"summary": "MEP balancing, architectural millwork fit-out, zero-defect punch walks, and digital as-built operations manuals for facility teams.",
+					"gate": "Certificate of Occupancy"
+				}
+			]
+		}
+	},
+	"textdomain": "alder-stone",
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

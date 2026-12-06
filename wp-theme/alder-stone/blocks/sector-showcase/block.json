@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alder-stone/sector-showcase",
+	"version": "1.0.0",
+	"title": "Commercial Sector Showcase",
+	"category": "widgets",
+	"icon": "building",
+	"description": "Queries published as_project entries with taxonomy sector filtering and architectural metadata.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Selected Commercial Portfolio"
+		},
+		"postsPerPage": {
+			"type": "number",
+			"default": 4
+		}
+	},
+	"textdomain": "alder-stone",
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

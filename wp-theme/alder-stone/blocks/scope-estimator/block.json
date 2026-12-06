@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alder-stone/scope-estimator",
+	"version": "1.0.0",
+	"title": "Commercial Scope Estimator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "Self-contained commercial pre-construction scoping checklist showing schedule benchmarks and core trade packages without off-platform data collection.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Scope a Commercial Project"
+		},
+		"defaultTypology": {
+			"type": "string",
+			"default": "Commercial Office"
+		}
+	},
+	"textdomain": "alder-stone",
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

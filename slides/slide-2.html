@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=1600, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+	<title>Alder &amp; Stone Builders | Slide 2: Inside the WordPress Block Editor</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--ground: #F2F0EC;
+			--surface: #FDFCFA;
+			--ink: #151718;
+			--muted: #4A4E52;
+			--accent: #B84A27;
+			--hairline: #D5D0C7;
+		}
+		*, *::before, *::after { box-sizing: border-box; }
+		html, body {
+			margin: 0;
+			padding: 0;
+			width: 1600px;
+			height: 1200px;
+			overflow: hidden;
+			background: var(--ground);
+			color: var(--ink);
+			font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+		::selection { background: var(--accent); color: var(--surface); }
+		.slide {
+			width: 1600px;
+			height: 1200px;
+			padding: 72px;
+			display: grid;
+			grid-template-rows: auto 1fr auto;
+			gap: 28px;
+			overflow: hidden;
+		}
+		.head {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-end;
+			padding-bottom: 22px;
+			border-bottom: 1px solid var(--hairline);
+			gap: 28px;
+		}
+		.head h1 {
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 42px;
+			line-height: 1.05;
+			letter-spacing: -0.025em;
+			margin: 0;
+		}
+		.head__sub {
+			font-size: 19px;
+			color: var(--muted);
+			margin: 10px 0 0;
+		}
+		.head__right {
+			text-align: right;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 13px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--muted);
+			line-height: 1.75;
+		}
+		.head__tag { color: var(--accent); font-weight: 500; }
+
+		/* Authentic WordPress Block Editor Frame */
+		.editor-shell {
+			background: var(--surface);
+			border: 1px solid var(--hairline);
+			border-radius: 2px;
+			display: grid;
+			grid-template-rows: 48px 1fr;
+			overflow: hidden;
+		}
+		.editor-topbar {
+			background: var(--surface);
+			border-bottom: 1px solid var(--hairline);
+			padding: 0 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		.editor-topbar__left {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+		}
+		.wp-badge {
+			width: 28px;
+			height: 28px;
+			background: var(--ink);
+			color: var(--surface);
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 14px;
+			display: grid;
+			place-items: center;
+			border-radius: 2px;
+		}
+		.doc-pill {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 12px;
+			background: var(--ground);
+			border: 1px solid var(--hairline);
+			padding: 5px 12px;
+			border-radius: 2px;
+		}
+		.editor-topbar__right {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			color: var(--muted);
+			letter-spacing: 0.06em;
+		}
+		.publish-btn {
+			background: var(--ink);
+			color: var(--surface);
+			padding: 7px 14px;
+			border-radius: 2px;
+		}
+
+		.editor-cols {
+			display: grid;
+			grid-template-columns: 230px 1fr 370px;
+			min-height: 0;
+		}
+		.col-tree {
+			background: var(--surface);
+			border-right: 1px solid var(--hairline);
+			padding: 20px 16px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+		.pane-head {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--muted);
+			margin-bottom: 14px;
+		}
+		.tree-list {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+		.tree-item {
+			padding: 9px 10px;
+			border-radius: 2px;
+			font-size: 13px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			color: var(--ink);
+		}
+		.tree-item--active {
+			background: var(--ink);
+			color: var(--surface);
+			font-weight: 500;
+		}
+		.tree-tag {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 10px;
+			opacity: 0.72;
+		}
+		.tree-note {
+			border-top: 1px solid var(--hairline);
+			padding-top: 14px;
+			font-size: 12.5px;
+			color: var(--muted);
+			line-height: 1.5;
+		}
+
+		/* Canvas (flat non-nested blocks) */
+		.col-canvas {
+			background: var(--ground);
+			padding: 28px 34px;
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+			overflow: hidden;
+		}
+		.canvas-sheet {
+			background: var(--surface);
+			border: 1px solid var(--hairline);
+			padding: 26px 28px;
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+		}
+		.canvas-title {
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 27px;
+			letter-spacing: -0.025em;
+			margin: 0;
+		}
+		.selected-block {
+			border: 2px solid var(--accent);
+			background: var(--surface);
+		}
+		.ledger-bar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 10px 14px;
+			background: var(--ground);
+			border-bottom: 1px solid var(--hairline);
+			font-size: 12px;
+		}
+		.block-pill {
+			display: inline-block;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			background: var(--accent);
+			color: var(--surface);
+			padding: 3px 9px;
+			border-radius: 2px;
+		}
+		.ledger-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.ledger-cell {
+			padding: 13px 14px;
+			border-right: 1px solid var(--hairline);
+			border-bottom: 1px solid var(--hairline);
+		}
+		.ledger-cell:nth-child(3n) { border-right: 0; }
+		.ledger-cell:nth-child(n+4) { border-bottom: 0; }
+		.cell-k {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 10px;
+			text-transform: uppercase;
+			letter-spacing: 0.07em;
+			color: var(--muted);
+			margin-bottom: 4px;
+		}
+		.cell-v {
+			font-size: 14px;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+		}
+		.timeline-preview {
+			border: 1px solid var(--hairline);
+			background: var(--surface);
+		}
+		.timeline-row {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			border-top: 1px solid var(--hairline);
+		}
+		.tl-chip {
+			padding: 12px 12px 14px;
+			border-right: 1px solid var(--hairline);
+			font-size: 12.5px;
+		}
+		.tl-chip:last-child { border-right: 0; }
+		.tl-stage {
+			font-weight: 600;
+			color: var(--ink);
+			margin-bottom: 4px;
+		}
+		.tl-stage .num {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			color: var(--accent);
+			margin-right: 5px;
+		}
+		.tl-win {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 10.5px;
+			color: var(--muted);
+		}
+		.code-box {
+			background: var(--ink);
+			color: #EAE7E1;
+			padding: 16px 18px;
+			border-radius: 2px;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 12px;
+			line-height: 1.55;
+		}
+		.code-box .hl { color: #E28564; }
+
+		/* Right Inspector */
+		.col-inspector {
+			background: var(--surface);
+			border-left: 1px solid var(--hairline);
+			padding: 20px 22px;
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+		}
+		.insp-tabs {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			border-bottom: 1px solid var(--hairline);
+			margin: -20px -22px 0;
+		}
+		.insp-tab {
+			padding: 13px 12px;
+			text-align: center;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--muted);
+		}
+		.insp-tab--active {
+			color: var(--ink);
+			border-bottom: 2px solid var(--accent);
+			font-weight: 500;
+		}
+		.field-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+		}
+		.field-box label {
+			display: block;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 10px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--muted);
+			margin-bottom: 5px;
+		}
+		.field-val {
+			border: 1px solid #C9C4BA;
+			border-radius: 2px;
+			padding: 8px 10px;
+			font-size: 13px;
+			background: var(--ground);
+			font-variant-numeric: tabular-nums;
+		}
+		.tokens-box {
+			border-top: 1px solid var(--hairline);
+			padding-top: 16px;
+		}
+		.swatch-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+			margin-top: 10px;
+		}
+		.swatch {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			border: 1px solid var(--hairline);
+			padding: 8px 10px;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+		}
+		.chip {
+			width: 18px;
+			height: 18px;
+			border: 1px solid rgba(0, 0, 0, 0.16);
+			border-radius: 1px;
+			flex-shrink: 0;
+		}
+		.cpt-note {
+			border-top: 1px solid var(--hairline);
+			padding-top: 14px;
+			font-size: 13px;
+			line-height: 1.5;
+			color: var(--ink);
+		}
+
+		.foot-bar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding-top: 16px;
+			border-top: 1px solid var(--hairline);
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 12px;
+			color: var(--muted);
+		}
+	</style>
+</head>
+<body>
+	<main class="slide">
+		<header class="head">
+			<div>
+				<h1>Inside the WordPress Block Editor</h1>
+				<p class="head__sub">Native Gutenberg controls and locked theme.json v3 tokens keep layouts unbreakable for staff</p>
+			</div>
+			<div class="head__right">
+				<div class="head__tag">Concept Portfolio Specimen · 02 / 03</div>
+				<div>CPT: as_project · Taxonomy: as_sector · Block API v3</div>
+			</div>
+		</header>
+
+		<section class="editor-shell">
+			<div class="editor-topbar">
+				<div class="editor-topbar__left">
+					<span class="wp-badge">W</span>
+					<span class="doc-pill">as_project · Sonoran Ridge Operations Center</span>
+				</div>
+				<div class="editor-topbar__right">
+					<span>SERVER-RENDERED PHP 8.1+ BLOCKS</span>
+					<span class="publish-btn">Save Project</span>
+				</div>
+			</div>
+
+			<div class="editor-cols">
+				<aside class="col-tree">
+					<div>
+						<div class="pane-head">Document Overview</div>
+						<div class="tree-list">
+							<div class="tree-item"><span>Header Part</span><span class="tree-tag">core</span></div>
+							<div class="tree-item"><span>Featured Photo</span><span class="tree-tag">core</span></div>
+							<div class="tree-item tree-item--active"><span>Project Spec Ledger</span><span class="tree-tag">custom</span></div>
+							<div class="tree-item"><span>Editorial Scope</span><span class="tree-tag">core</span></div>
+							<div class="tree-item"><span>Phase Timeline</span><span class="tree-tag">custom</span></div>
+							<div class="tree-item"><span>Scope Estimator</span><span class="tree-tag">custom</span></div>
+						</div>
+					</div>
+					<div class="tree-note">
+						Project coordinators update square footage, sector, and dates in minutes with zero risk of breaking CSS grids.
+					</div>
+				</aside>
+
+				<div class="col-canvas">
+					<div class="canvas-sheet">
+						<div class="canvas-title">Sonoran Ridge Operations Center</div>
+
+						<div class="selected-block">
+							<div class="ledger-bar">
+								<span class="block-pill">alder-stone/project-spec-ledger</span>
+								<span style="font-family: 'IBM Plex Mono', monospace; color: #B84A27;">AS-2026-01</span>
+							</div>
+							<div class="ledger-grid">
+								<div class="ledger-cell"><div class="cell-k">Sector</div><div class="cell-v">Commercial Office</div></div>
+								<div class="ledger-cell"><div class="cell-k">Gross Area</div><div class="cell-v">42,500 SF</div></div>
+								<div class="ledger-cell"><div class="cell-k">Schedule</div><div class="cell-v">14 Months</div></div>
+								<div class="ledger-cell"><div class="cell-k">Structural System</div><div class="cell-v">Concrete &amp; Steel</div></div>
+								<div class="ledger-cell"><div class="cell-k">Delivery Model</div><div class="cell-v">Design-Build</div></div>
+								<div class="ledger-cell"><div class="cell-k">Region</div><div class="cell-v">Scottsdale, AZ</div></div>
+							</div>
+						</div>
+
+						<div class="timeline-preview">
+							<div class="ledger-bar">
+								<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #151718;">alder-stone/phase-timeline</span>
+								<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4A4E52;">4 STAGES</span>
+							</div>
+							<div class="timeline-row">
+								<div class="tl-chip"><div class="tl-stage"><span class="num">01</span>Pre-Construction</div><div class="tl-win">Weeks 1 to 6</div></div>
+								<div class="tl-chip"><div class="tl-stage"><span class="num">02</span>Permitting &amp; Sitework</div><div class="tl-win">Weeks 7 to 14</div></div>
+								<div class="tl-chip"><div class="tl-stage"><span class="num">03</span>Structural &amp; Envelope</div><div class="tl-win">Months 4 to 11</div></div>
+								<div class="tl-chip"><div class="tl-stage"><span class="num">04</span>Commissioning</div><div class="tl-win">Months 12 to 14</div></div>
+							</div>
+						</div>
+					</div>
+
+					<div class="code-box">
+						<span class="hl">&lt;!-- wp:alder-stone/project-spec-ledger</span> {"projectCode":"AS-2026-01","sector":"Commercial Office","squareFootage":"42,500 SF","schedule":"14 Months","deliveryMethod":"Design-Build"} <span class="hl">/--&gt;</span>
+					</div>
+				</div>
+
+				<aside class="col-inspector">
+					<div class="insp-tabs">
+						<div class="insp-tab insp-tab--active">Block Settings</div>
+						<div class="insp-tab">theme.json v3</div>
+					</div>
+
+					<div class="field-grid">
+						<div class="field-box">
+							<label>Project Code</label>
+							<div class="field-val">AS-2026-01</div>
+						</div>
+						<div class="field-box">
+							<label>as_sector</label>
+							<div class="field-val">Commercial Office</div>
+						</div>
+						<div class="field-box">
+							<label>Gross Area</label>
+							<div class="field-val">42,500 SF</div>
+						</div>
+						<div class="field-box">
+							<label>Schedule</label>
+							<div class="field-val">14 Months</div>
+						</div>
+					</div>
+
+					<div class="field-box">
+						<label>Structural System (_as_structural_system)</label>
+						<div class="field-val">Board-Formed Concrete &amp; Structural Steel</div>
+					</div>
+
+					<div class="tokens-box">
+						<div class="pane-head" style="margin-bottom: 4px;">Locked Palette (custom: false)</div>
+						<div class="swatch-grid">
+							<div class="swatch"><span class="chip" style="background: #F2F0EC;"></span>#F2F0EC</div>
+							<div class="swatch"><span class="chip" style="background: #FDFCFA;"></span>#FDFCFA</div>
+							<div class="swatch"><span class="chip" style="background: #151718;"></span>#151718</div>
+							<div class="swatch"><span class="chip" style="background: #B84A27;"></span>#B84A27</div>
+						</div>
+					</div>
+
+					<div class="cpt-note">
+						<strong>Zero shortcode lock-in:</strong> Every project meta field is registered via <code>register_post_meta()</code> with <code>show_in_rest: true</code> and escaped via <code>esc_html()</code> on render.
+					</div>
+				</aside>
+			</div>
+		</section>
+
+		<footer class="foot-bar">
+			<span>Concept build for a fictional commercial builder (Alder &amp; Stone Builders).</span>
+			<span>4 Custom Blocks · PHP 8.1+ Strict Types · REST API Ready</span>
+		</footer>
+	</main>
+</body>
+</html>

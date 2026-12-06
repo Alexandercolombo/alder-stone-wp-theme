@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+	<title>Alder &amp; Stone Builders | Commercial WordPress Block Theme Concept</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--as-ground: #F2F0EC;
+			--as-surface: #FDFCFA;
+			--as-stone: #E6E2DA;
+			--as-ink: #151718;
+			--as-ink-muted: #4A4E52;
+			--as-accent: #B84A27;
+			--as-accent-deep: #96391B;
+			--as-hairline: #D5D0C7;
+			--as-radius: 2px;
+			--as-ease: cubic-bezier(0.16, 1, 0.3, 1);
+			--font-display: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+			--font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+		}
+
+		*, *::before, *::after {
+			box-sizing: border-box;
+		}
+
+		[hidden] {
+			display: none !important;
+		}
+
+		html {
+			background: var(--as-ground);
+			color: var(--as-ink);
+			scroll-behavior: smooth;
+			scroll-padding-top: 72px;
+			scrollbar-color: var(--as-hairline) var(--as-ground);
+			scrollbar-width: thin;
+		}
+
+		html[data-reduced-motion="true"] {
+			scroll-behavior: auto;
+		}
+
+		body {
+			margin: 0;
+			background: var(--as-ground);
+			color: var(--as-ink);
+			font-family: var(--font-body);
+			font-size: 16px;
+			line-height: 1.6;
+			-webkit-font-smoothing: antialiased;
+			text-rendering: optimizeLegibility;
+		}
+
+		::selection {
+			background: var(--as-accent);
+			color: var(--as-surface);
+		}
+
+		:focus-visible {
+			outline: 2px solid var(--as-accent);
+			outline-offset: 2px;
+		}
+
+		a {
+			color: inherit;
+			text-underline-offset: 4px;
+			text-decoration-thickness: 1px;
+		}
+
+		::-webkit-scrollbar {
+			width: 10px;
+			height: 10px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: var(--as-ground);
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: var(--as-hairline);
+			border: 2px solid var(--as-ground);
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: var(--as-ink-muted);
+		}
+
+		.skip-link {
+			position: absolute;
+			left: -9999px;
+			top: 0;
+			z-index: 100;
+			background: var(--as-accent);
+			color: var(--as-surface);
+			padding: 12px 18px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			text-decoration: none;
+		}
+
+		.skip-link:focus {
+			left: 16px;
+			top: 10px;
+		}
+
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		.tabular {
+			font-variant-numeric: tabular-nums;
+		}
+
+		.mono {
+			font-family: var(--font-mono);
+			font-variant-numeric: tabular-nums;
+		}
+
+		/* Top Specimen Mode Bar */
+		.mode-bar {
+			position: sticky;
+			top: 0;
+			z-index: 60;
+			background: var(--as-ink);
+			color: var(--as-ground);
+			border-bottom: 1px solid #2C3033;
+			min-height: 52px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 8px clamp(16px, 3vw, 36px);
+			flex-wrap: wrap;
+		}
+
+		.mode-bar__brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		.mode-bar__badge {
+			border: 1px solid #4A4E52;
+			padding: 3px 8px;
+			border-radius: var(--as-radius);
+			color: #D5D0C7;
+			font-size: 11px;
+		}
+
+		.mode-bar__tabs {
+			display: inline-flex;
+			border: 1px solid #3A3F42;
+			border-radius: var(--as-radius);
+			overflow: hidden;
+		}
+
+		.mode-tab {
+			appearance: none;
+			border: 0;
+			background: transparent;
+			color: #D5D0C7;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			padding: 8px 16px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			transition: background-color 0.2s var(--as-ease), color 0.2s var(--as-ease);
+		}
+
+		.mode-tab + .mode-tab {
+			border-left: 1px solid #3A3F42;
+		}
+
+		.mode-tab:hover {
+			background: #232729;
+			color: var(--as-surface);
+		}
+
+		.mode-tab[aria-pressed="true"] {
+			background: var(--as-accent);
+			color: var(--as-surface);
+		}
+
+		.motion-toggle {
+			appearance: none;
+			background: transparent;
+			border: 1px solid #3A3F42;
+			border-radius: var(--as-radius);
+			color: #D5D0C7;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			padding: 7px 12px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			transition: border-color 0.2s var(--as-ease), color 0.2s var(--as-ease);
+		}
+
+		.motion-toggle:hover:not(:disabled) {
+			border-color: var(--as-ground);
+			color: var(--as-surface);
+		}
+
+		.motion-toggle:disabled {
+			opacity: 0.85;
+			cursor: not-allowed;
+		}
+
+		.motion-toggle[aria-pressed="true"] {
+			border-color: var(--as-accent);
+			color: var(--as-surface);
+			background: #2B1F1B;
+		}
+
+		.motion-dot {
+			width: 8px;
+			height: 8px;
+			border-radius: 1px;
+			background: #5E8C6A;
+			display: inline-block;
+		}
+
+		.motion-toggle[aria-pressed="true"] .motion-dot {
+			background: var(--as-accent);
+		}
+
+		/* Site Header */
+		.site-header {
+			background: var(--as-ground);
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.site-header__inner {
+			max-width: 1440px;
+			margin: 0 auto;
+			padding: 18px clamp(20px, 4vw, 48px);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			flex-wrap: wrap;
+		}
+
+		.brand-lockup {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			text-decoration: none;
+			color: var(--as-ink);
+		}
+
+		.brand-lockup__name {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: 18px;
+			letter-spacing: -0.02em;
+			text-transform: uppercase;
+		}
+
+		.site-nav {
+			display: flex;
+			align-items: center;
+			gap: 28px;
+			flex-wrap: wrap;
+		}
+
+		.site-nav a {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			text-decoration: none;
+			color: var(--as-ink);
+			transition: color 0.2s var(--as-ease);
+		}
+
+		.site-nav a:hover {
+			color: var(--as-accent);
+			text-decoration: underline;
+		}
+
+		/* Hero: Full-Bleed Photographic Immersion (Flat architectural scrim, zero gradients) */
+		.hero {
+			position: relative;
+			min-height: 78vh;
+			display: flex;
+			align-items: flex-end;
+			background-color: #2B2A27;
+			overflow: hidden;
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.hero__media {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center 45%;
+			transition: transform 0.9s var(--as-ease);
+		}
+
+		.hero:hover .hero__media {
+			transform: scale(1.015);
+		}
+
+		.hero__scrim {
+			position: absolute;
+			inset: 0;
+			background: rgba(21, 23, 24, 0.52);
+			pointer-events: none;
+		}
+
+		.hero__content {
+			position: relative;
+			z-index: 2;
+			width: 100%;
+			max-width: 1440px;
+			margin: 0 auto;
+			padding: clamp(48px, 7vw, 88px) clamp(20px, 4vw, 48px) clamp(40px, 5vw, 64px);
+		}
+
+		.hero__grid {
+			display: grid;
+			grid-template-columns: minmax(0, 740px) auto;
+			align-items: end;
+			justify-content: space-between;
+			gap: 32px;
+		}
+
+		.hero__title {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: clamp(2.15rem, 3.85vw, 3.5rem);
+			line-height: 1.05;
+			letter-spacing: -0.025em;
+			color: var(--as-surface);
+			margin: 0 0 18px;
+		}
+
+		.hero__lead {
+			font-size: clamp(1rem, 1.35vw, 1.18rem);
+			line-height: 1.55;
+			color: #F2F0EC;
+			max-width: 620px;
+			margin: 0 0 28px;
+		}
+
+		.hero__actions {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			font-weight: 500;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			text-decoration: none;
+			padding: 14px 22px;
+			border-radius: var(--as-radius);
+			border: 1px solid var(--as-ink);
+			cursor: pointer;
+			transition: background-color 0.25s var(--as-ease), color 0.25s var(--as-ease), border-color 0.25s var(--as-ease);
+		}
+
+		.btn--terracotta {
+			background: var(--as-accent);
+			border-color: var(--as-accent);
+			color: var(--as-surface);
+		}
+
+		.btn--terracotta:hover {
+			background: var(--as-accent-deep);
+			border-color: var(--as-accent-deep);
+		}
+
+		.btn--light-outline {
+			background: rgba(21, 23, 24, 0.28);
+			border-color: rgba(253, 252, 250, 0.78);
+			color: var(--as-surface);
+		}
+
+		.btn--light-outline:hover {
+			background: var(--as-surface);
+			border-color: var(--as-surface);
+			color: var(--as-ink);
+		}
+
+		.btn--ink {
+			background: var(--as-ink);
+			border-color: var(--as-ink);
+			color: var(--as-surface);
+		}
+
+		.btn--ink:hover {
+			background: var(--as-accent);
+			border-color: var(--as-accent);
+		}
+
+		.hero__coords {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: #EAE7E1;
+			text-align: right;
+			line-height: 1.75;
+		}
+
+		/* Horizontal Architectural Metric Strip */
+		.index-strip {
+			background: var(--as-surface);
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.index-strip__grid {
+			max-width: 1440px;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.index-strip__cell {
+			padding: 24px clamp(18px, 2.5vw, 36px);
+			border-right: 1px solid var(--as-hairline);
+		}
+
+		.index-strip__cell:last-child {
+			border-right: 0;
+		}
+
+		.index-strip__value {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+			letter-spacing: -0.02em;
+			color: var(--as-ink);
+			line-height: 1.15;
+			margin-bottom: 6px;
+		}
+
+		.index-strip__label {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+		}
+
+		/* Sections */
+		.section {
+			padding: clamp(56px, 6.5vw, 96px) clamp(20px, 4vw, 48px);
+		}
+
+		.section--surface {
+			background: var(--as-surface);
+			border-top: 1px solid var(--as-hairline);
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.container {
+			max-width: 1344px;
+			margin: 0 auto;
+		}
+
+		.section-head {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 24px;
+			flex-wrap: wrap;
+			margin-bottom: 24px;
+		}
+
+		.section-head h2 {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+			line-height: 1.06;
+			letter-spacing: -0.03em;
+			margin: 0;
+		}
+
+		.section-head p {
+			margin: 0;
+			max-width: 480px;
+			color: var(--as-ink-muted);
+			font-size: 15px;
+		}
+
+		/* Sector Filter Bar & Status */
+		.filter-bar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.filter-btn {
+			appearance: none;
+			background: var(--as-surface);
+			border: 1px solid var(--as-hairline);
+			border-radius: var(--as-radius);
+			color: var(--as-ink);
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			padding: 10px 14px;
+			cursor: pointer;
+			transition: background-color 0.2s var(--as-ease), color 0.2s var(--as-ease), border-color 0.2s var(--as-ease);
+		}
+
+		.filter-btn:hover {
+			border-color: var(--as-ink);
+		}
+
+		.filter-btn[aria-pressed="true"] {
+			background: var(--as-ink);
+			border-color: var(--as-ink);
+			color: var(--as-surface);
+		}
+
+		.filter-status {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.05em;
+			color: var(--as-ink-muted);
+			margin: 0 0 18px;
+		}
+
+		/* Portfolio Architectural Grid */
+		.portfolio-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			border-top: 1px solid var(--as-hairline);
+			border-left: 1px solid var(--as-hairline);
+			background: var(--as-surface);
+		}
+
+		.portfolio-grid--single .project-tile:not([hidden]) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: 1.2fr 1fr;
+		}
+
+		.portfolio-grid--single .project-tile:not([hidden]) .project-tile__frame {
+			border-bottom: 0;
+			border-right: 1px solid var(--as-hairline);
+			height: 100%;
+		}
+
+		.project-tile {
+			border-right: 1px solid var(--as-hairline);
+			border-bottom: 1px solid var(--as-hairline);
+			display: flex;
+			flex-direction: column;
+			background: var(--as-surface);
+		}
+
+		.project-tile__frame {
+			position: relative;
+			aspect-ratio: 16 / 10;
+			overflow: hidden;
+			background: var(--as-stone);
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.project-tile__img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+			transition: transform 0.65s var(--as-ease);
+		}
+
+		.project-tile:hover .project-tile__img {
+			transform: scale(1.02);
+		}
+
+		.project-tile__ledger {
+			padding: 24px 28px 26px;
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			flex: 1;
+		}
+
+		.project-tile__top {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 16px;
+		}
+
+		.project-tile__title {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+			line-height: 1.15;
+			letter-spacing: -0.02em;
+			margin: 0;
+		}
+
+		.project-tile__code {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--as-accent);
+			letter-spacing: 0.08em;
+			white-space: nowrap;
+		}
+
+		.project-tile__specs {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			border-top: 1px solid var(--as-hairline);
+			border-bottom: 1px solid var(--as-hairline);
+			padding: 12px 0;
+			gap: 12px;
+		}
+
+		.spec-pair__k {
+			display: block;
+			font-family: var(--font-mono);
+			font-size: 10px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			margin-bottom: 4px;
+		}
+
+		.spec-pair__v {
+			font-size: 14px;
+			font-weight: 500;
+			color: var(--as-ink);
+		}
+
+		.project-tile__footer {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			margin-top: auto;
+		}
+
+		.project-tile__region {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--as-ink-muted);
+			letter-spacing: 0.04em;
+		}
+
+		.spec-trigger {
+			appearance: none;
+			background: transparent;
+			border: 1px solid var(--as-ink);
+			border-radius: var(--as-radius);
+			color: var(--as-ink);
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			padding: 9px 14px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			transition: background-color 0.2s var(--as-ease), color 0.2s var(--as-ease), border-color 0.2s var(--as-ease);
+		}
+
+		.spec-trigger:hover {
+			background: var(--as-accent);
+			border-color: var(--as-accent);
+			color: var(--as-surface);
+		}
+
+		/* Editorial Architectural Spread (Zero captions under photograph) */
+		.arch-spread {
+			display: grid;
+			grid-template-columns: 1.25fr 1fr;
+			border: 1px solid var(--as-hairline);
+			background: var(--as-surface);
+		}
+
+		.arch-spread__photo {
+			overflow: hidden;
+			background: var(--as-stone);
+			border-right: 1px solid var(--as-hairline);
+			min-height: 460px;
+		}
+
+		.arch-spread__photo img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+			transition: transform 0.7s var(--as-ease);
+		}
+
+		.arch-spread__photo:hover img {
+			transform: scale(1.02);
+		}
+
+		.arch-spread__body {
+			padding: clamp(28px, 4vw, 52px);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 28px;
+		}
+
+		.arch-spread__body h2 {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+			line-height: 1.08;
+			letter-spacing: -0.03em;
+			margin: 0 0 16px;
+		}
+
+		.arch-spread__body p {
+			margin: 0;
+			color: var(--as-ink-muted);
+			font-size: 15px;
+		}
+
+		.trade-rows {
+			border-top: 1px solid var(--as-hairline);
+		}
+
+		.trade-row {
+			display: grid;
+			grid-template-columns: 112px 1fr;
+			gap: 16px;
+			padding: 14px 0;
+			border-bottom: 1px solid var(--as-hairline);
+			align-items: baseline;
+		}
+
+		.trade-row__code {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--as-accent);
+			letter-spacing: 0.06em;
+		}
+
+		.trade-row__text {
+			font-size: 14px;
+			color: var(--as-ink);
+		}
+
+		/* Phase Timeline Interactive Matrix */
+		.phase-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			border-top: 1px solid var(--as-hairline);
+			border-left: 1px solid var(--as-hairline);
+		}
+
+		.phase-step {
+			appearance: none;
+			text-align: left;
+			background: var(--as-surface);
+			border: 0;
+			border-right: 1px solid var(--as-hairline);
+			border-bottom: 1px solid var(--as-hairline);
+			padding: 28px 24px;
+			cursor: pointer;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			transition: background-color 0.25s var(--as-ease);
+		}
+
+		.phase-step::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 3px;
+			background: transparent;
+			transition: background-color 0.25s var(--as-ease);
+		}
+
+		.phase-step:hover {
+			background: #F7F5F0;
+		}
+
+		.phase-step[aria-pressed="true"] {
+			background: var(--as-ground);
+		}
+
+		.phase-step[aria-pressed="true"]::before {
+			background: var(--as-accent);
+		}
+
+		.phase-step__title {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: 20px;
+			line-height: 1.15;
+			color: var(--as-ink);
+			display: flex;
+			align-items: baseline;
+			gap: 10px;
+		}
+
+		.phase-step__num {
+			font-family: var(--font-mono);
+			font-size: 13px;
+			color: var(--as-accent);
+		}
+
+		.phase-step__window {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			display: block;
+		}
+
+		.phase-step__desc {
+			font-size: 14px;
+			color: var(--as-ink-muted);
+			line-height: 1.55;
+			display: block;
+		}
+
+		.phase-detail {
+			border: 1px solid var(--as-hairline);
+			border-top: 0;
+			background: var(--as-surface);
+			padding: 24px 28px;
+			display: grid;
+			grid-template-columns: 1.2fr 1fr 1fr;
+			gap: 24px;
+		}
+
+		.phase-detail__label {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			margin-bottom: 6px;
+		}
+
+		.phase-detail__value {
+			font-size: 15px;
+			font-weight: 500;
+			color: var(--as-ink);
+		}
+
+		/* Non-Contact Commercial Scope Estimator (Zero nested cards) */
+		.estimator {
+			display: grid;
+			grid-template-columns: 1.05fr 0.95fr;
+			border: 1px solid var(--as-hairline);
+			background: var(--as-surface);
+		}
+
+		.estimator__controls {
+			padding: clamp(24px, 3.5vw, 40px);
+			border-right: 1px solid var(--as-hairline);
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.control-group label {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			margin-bottom: 10px;
+		}
+
+		.control-fieldset {
+			border: 0;
+			padding: 0;
+			margin: 0;
+		}
+
+		.control-fieldset legend {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			margin-bottom: 10px;
+			padding: 0;
+		}
+
+		.control-group select {
+			width: 100%;
+			padding: 12px 14px;
+			border: 1px solid var(--as-hairline);
+			border-radius: var(--as-radius);
+			background: var(--as-ground);
+			color: var(--as-ink);
+			font-family: var(--font-body);
+			font-size: 15px;
+		}
+
+		.control-group input[type="range"] {
+			width: 100%;
+			accent-color: var(--as-accent);
+			cursor: pointer;
+		}
+
+		.radio-row {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 8px;
+		}
+
+		.choice-btn {
+			appearance: none;
+			background: var(--as-ground);
+			border: 1px solid var(--as-hairline);
+			border-radius: var(--as-radius);
+			padding: 11px 10px;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			color: var(--as-ink);
+			cursor: pointer;
+			transition: background-color 0.2s var(--as-ease), color 0.2s var(--as-ease), border-color 0.2s var(--as-ease);
+		}
+
+		.choice-btn[aria-pressed="true"] {
+			background: var(--as-ink);
+			border-color: var(--as-ink);
+			color: var(--as-surface);
+		}
+
+		.estimator__readout {
+			padding: clamp(24px, 3.5vw, 40px);
+			background: var(--as-ground);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 24px;
+		}
+
+		/* Flat hairline grid directly on readout surface, no nested card box */
+		.readout-metrics {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.readout-cell {
+			padding: 0 20px 18px 0;
+		}
+
+		.readout-cell:nth-child(even) {
+			padding: 0 0 18px 20px;
+			border-left: 1px solid var(--as-hairline);
+		}
+
+		.readout-cell:nth-child(n+3) {
+			padding-top: 18px;
+			border-top: 1px solid var(--as-hairline);
+		}
+
+		.readout-cell__label {
+			font-family: var(--font-mono);
+			font-size: 10px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			margin-bottom: 6px;
+		}
+
+		.readout-cell__val {
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: 22px;
+			color: var(--as-ink);
+		}
+
+		.checklist {
+			list-style: none;
+			padding: 0;
+			margin: 22px 0 0;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.checklist li {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 14px;
+			color: var(--as-ink);
+		}
+
+		.estimator__actions {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+			padding-top: 16px;
+			border-top: 1px solid var(--as-hairline);
+		}
+
+		.copy-status {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--as-accent);
+		}
+
+		/* Project Spec Drawer */
+		.drawer-backdrop {
+			position: fixed;
+			inset: 0;
+			z-index: 80;
+			background: rgba(21, 23, 24, 0.56);
+			display: flex;
+			justify-content: flex-end;
+		}
+
+		.drawer {
+			width: min(620px, 100vw);
+			height: 100dvh;
+			background: var(--as-surface);
+			border-left: 1px solid var(--as-hairline);
+			overflow-y: auto;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.drawer__bar {
+			position: sticky;
+			top: 0;
+			z-index: 4;
+			background: var(--as-surface);
+			border-bottom: 1px solid var(--as-hairline);
+			padding: 16px 24px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.drawer__close {
+			appearance: none;
+			background: transparent;
+			border: 1px solid var(--as-hairline);
+			border-radius: var(--as-radius);
+			padding: 8px 12px;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			cursor: pointer;
+			color: var(--as-ink);
+		}
+
+		.drawer__close:hover {
+			border-color: var(--as-ink);
+		}
+
+		.drawer__photo {
+			aspect-ratio: 16 / 9;
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+			display: block;
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.drawer__body {
+			padding: 28px 24px 36px;
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.drawer__title {
+			font-family: var(--font-display);
+			font-size: 28px;
+			font-weight: 700;
+			line-height: 1.1;
+			margin: 0;
+		}
+
+		.drawer__grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			border-top: 1px solid var(--as-hairline);
+			border-left: 1px solid var(--as-hairline);
+		}
+
+		.drawer__cell {
+			padding: 14px 16px;
+			border-right: 1px solid var(--as-hairline);
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		/* Site Footer */
+		.site-footer {
+			background: var(--as-ground);
+			border-top: 1px solid var(--as-hairline);
+			padding: 40px clamp(20px, 4vw, 48px);
+		}
+
+		.site-footer__inner {
+			max-width: 1344px;
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: 24px;
+			flex-wrap: wrap;
+		}
+
+		.site-footer__note {
+			max-width: 620px;
+			font-size: 14px;
+			color: var(--as-ink-muted);
+			margin: 8px 0 0;
+		}
+
+		.site-footer__meta {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+		}
+
+		/* =========================================================
+		   MODE 2: INSIDE WORDPRESS GUTENBERG BLOCK EDITOR VIEW
+		   ========================================================= */
+		.wp-editor {
+			min-height: calc(100vh - 52px);
+			display: grid;
+			grid-template-rows: auto 1fr;
+			background: #F6F5F2;
+			color: #1E1E1E;
+		}
+
+		.wp-topbar {
+			background: var(--as-surface);
+			border-bottom: 1px solid var(--as-hairline);
+			padding: 10px 18px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.wp-topbar__left,
+		.wp-topbar__right {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.wp-mark {
+			width: 30px;
+			height: 30px;
+			background: var(--as-ink);
+			color: var(--as-surface);
+			display: grid;
+			place-items: center;
+			border-radius: 2px;
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: 15px;
+		}
+
+		.wp-doc-pill {
+			background: var(--as-ground);
+			border: 1px solid var(--as-hairline);
+			border-radius: 2px;
+			padding: 5px 12px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--as-ink);
+		}
+
+		.wp-workspace {
+			display: grid;
+			grid-template-columns: 248px minmax(0, 1fr) 336px;
+			min-height: calc(100vh - 104px);
+		}
+
+		.wp-sidebar-left {
+			background: var(--as-surface);
+			border-right: 1px solid var(--as-hairline);
+			padding: 16px 12px;
+		}
+
+		.wp-pane-title {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--as-ink-muted);
+			margin: 0 0 12px;
+			padding: 0 8px;
+		}
+
+		.wp-tree {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+
+		.wp-tree-btn {
+			width: 100%;
+			text-align: left;
+			appearance: none;
+			background: transparent;
+			border: 1px solid transparent;
+			border-radius: 2px;
+			padding: 9px 10px;
+			font-family: var(--font-body);
+			font-size: 13px;
+			color: var(--as-ink);
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+		}
+
+		.wp-tree-btn:hover {
+			background: var(--as-ground);
+		}
+
+		.wp-tree-btn[aria-current="true"] {
+			background: var(--as-ink);
+			color: var(--as-surface);
+		}
+
+		.wp-tree-btn__tag {
+			font-family: var(--font-mono);
+			font-size: 10px;
+			opacity: 0.72;
+		}
+
+		.wp-canvas-wrap {
+			padding: 28px clamp(16px, 3vw, 40px);
+			overflow-y: auto;
+			background: var(--as-ground);
+		}
+
+		.wp-canvas {
+			max-width: 820px;
+			margin: 0 auto;
+			background: var(--as-surface);
+			border: 1px solid var(--as-hairline);
+			padding: 32px;
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.wp-canvas__title {
+			font-family: var(--font-display);
+			font-size: 30px;
+			font-weight: 700;
+			letter-spacing: -0.025em;
+			margin: 0;
+			color: var(--as-ink);
+		}
+
+		/* Flat non-nested block frame */
+		.wp-block-frame {
+			border: 1px solid var(--as-hairline);
+			background: var(--as-surface);
+			cursor: pointer;
+			position: relative;
+			transition: border-color 0.2s var(--as-ease);
+		}
+
+		.wp-block-frame[data-selected="true"] {
+			outline: 2px solid var(--as-accent);
+			outline-offset: -1px;
+			border-color: var(--as-accent);
+		}
+
+		.wp-block-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			padding: 10px 16px;
+			background: var(--as-ground);
+			border-bottom: 1px solid var(--as-hairline);
+			flex-wrap: wrap;
+		}
+
+		.wp-block-tag {
+			display: inline-block;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			background: var(--as-ink);
+			color: var(--as-surface);
+			padding: 3px 8px;
+			border-radius: 2px;
+		}
+
+		.wp-block-frame[data-selected="true"] .wp-block-tag {
+			background: var(--as-accent);
+		}
+
+		.wp-ledger-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.wp-ledger-cell {
+			padding: 14px 16px;
+			border-right: 1px solid var(--as-hairline);
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.wp-ledger-cell:nth-child(3n) {
+			border-right: 0;
+		}
+
+		.wp-ledger-cell:nth-child(n+4) {
+			border-bottom: 0;
+		}
+
+		.wp-timeline-head {
+			padding: 16px 16px 12px;
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: 19px;
+		}
+
+		.wp-timeline-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			border-top: 1px solid var(--as-hairline);
+		}
+
+		.wp-timeline-cell {
+			padding: 14px 14px 16px;
+			border-right: 1px solid var(--as-hairline);
+		}
+
+		.wp-timeline-cell:last-child {
+			border-right: 0;
+		}
+
+		.wp-timeline-stage {
+			font-weight: 600;
+			font-size: 13px;
+			color: var(--as-ink);
+			margin-bottom: 4px;
+		}
+
+		.wp-timeline-stage .num {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--as-accent);
+			margin-right: 6px;
+		}
+
+		.wp-timeline-win {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--as-ink-muted);
+		}
+
+		.wp-serialized {
+			background: var(--as-ink);
+			color: #E6E2DA;
+			padding: 16px 18px;
+			border-radius: 2px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			line-height: 1.55;
+			overflow-x: auto;
+			white-space: pre-wrap;
+			word-break: break-word;
+			margin: 0;
+		}
+
+		.wp-inspector {
+			background: var(--as-surface);
+			border-left: 1px solid var(--as-hairline);
+			display: flex;
+			flex-direction: column;
+		}
+
+		.wp-inspector__tabs {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			border-bottom: 1px solid var(--as-hairline);
+		}
+
+		.wp-inspector__tab {
+			appearance: none;
+			background: transparent;
+			border: 0;
+			border-bottom: 2px solid transparent;
+			padding: 13px 10px;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			cursor: pointer;
+			color: var(--as-ink-muted);
+		}
+
+		.wp-inspector__tab[aria-pressed="true"] {
+			color: var(--as-ink);
+			border-bottom-color: var(--as-accent);
+			font-weight: 500;
+		}
+
+		.wp-inspector__body {
+			padding: 18px;
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			overflow-y: auto;
+		}
+
+		.wp-field label {
+			display: block;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--as-ink-muted);
+			margin-bottom: 6px;
+		}
+
+		.wp-field input,
+		.wp-field select {
+			width: 100%;
+			padding: 9px 10px;
+			border: 1px solid #C3BEB4;
+			border-radius: 2px;
+			font-family: var(--font-body);
+			font-size: 14px;
+			color: var(--as-ink);
+			background: var(--as-surface);
+		}
+
+		.token-list {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.token-swatch {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 10px 12px;
+			border: 1px solid var(--as-hairline);
+			border-radius: 2px;
+		}
+
+		.token-swatch__left {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 13px;
+		}
+
+		.token-chip {
+			width: 22px;
+			height: 22px;
+			border: 1px solid rgba(0, 0, 0, 0.16);
+			border-radius: 2px;
+		}
+
+		/* Authored motion: visible by default (never trapped at opacity: 0) */
+		[data-as-reveal] {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+			transition: transform 0.7s var(--as-ease);
+		}
+
+		.as-motion-active [data-as-reveal].is-entering {
+			transform: translate3d(0, 14px, 0);
+		}
+
+		.as-motion-active [data-as-reveal].is-settled {
+			transform: translate3d(0, 0, 0);
+		}
+
+		html[data-reduced-motion="true"] *,
+		html[data-reduced-motion="true"] *::before,
+		html[data-reduced-motion="true"] *::after {
+			transition: none !important;
+			animation: none !important;
+			scroll-behavior: auto !important;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			html {
+				scroll-behavior: auto;
+			}
+			*, *::before, *::after {
+				transition: none !important;
+				animation: none !important;
+			}
+		}
+
+		@media (max-width: 1080px) {
+			.hero__grid {
+				grid-template-columns: 1fr;
+			}
+			.hero__coords {
+				text-align: left;
+			}
+			.index-strip__grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.index-strip__cell:nth-child(2) {
+				border-right: 0;
+			}
+			.index-strip__cell:nth-child(1),
+			.index-strip__cell:nth-child(2) {
+				border-bottom: 1px solid var(--as-hairline);
+			}
+			.arch-spread,
+			.estimator,
+			.portfolio-grid--single .project-tile:not([hidden]) {
+				grid-template-columns: 1fr;
+			}
+			.portfolio-grid--single .project-tile:not([hidden]) .project-tile__frame {
+				border-right: 0;
+				border-bottom: 1px solid var(--as-hairline);
+			}
+			.arch-spread__photo {
+				border-right: 0;
+				border-bottom: 1px solid var(--as-hairline);
+				min-height: 320px;
+			}
+			.estimator__controls {
+				border-right: 0;
+				border-bottom: 1px solid var(--as-hairline);
+			}
+			.phase-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.phase-detail {
+				grid-template-columns: 1fr;
+			}
+			.wp-workspace {
+				grid-template-columns: 1fr;
+			}
+			.wp-sidebar-left,
+			.wp-inspector {
+				border: 0;
+				border-bottom: 1px solid var(--as-hairline);
+			}
+		}
+
+		@media (max-width: 760px) {
+			.portfolio-grid,
+			.phase-grid,
+			.radio-row,
+			.readout-metrics,
+			.drawer__grid,
+			.wp-ledger-grid,
+			.wp-timeline-grid {
+				grid-template-columns: 1fr;
+			}
+			.readout-cell,
+			.readout-cell:nth-child(even) {
+				padding: 14px 0;
+				border-left: 0;
+				border-top: 1px solid var(--as-hairline);
+			}
+			.readout-cell:first-child {
+				border-top: 0;
+				padding-top: 0;
+			}
+			.wp-ledger-cell,
+			.wp-timeline-cell {
+				border-right: 0;
+				border-bottom: 1px solid var(--as-hairline);
+			}
+			.wp-ledger-cell:last-child,
+			.wp-timeline-cell:last-child {
+				border-bottom: 0;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.hero__scrim {
+				background: rgba(21, 23, 24, 0.58);
+			}
+		}
+	</style>
+</head>
+<body>
+	<a href="#main-content" class="skip-link">Skip to main content</a>
+
+	<!-- Top Interactive Mode Bar -->
+	<div class="mode-bar" id="mode-bar" role="region" aria-label="Specimen Preview Controls">
+		<div class="mode-bar__brand">
+			<span>Alder &amp; Stone</span>
+			<span class="mode-bar__badge">WordPress Block Theme Concept</span>
+		</div>
+
+		<div class="mode-bar__tabs" role="group" aria-label="Preview View Switcher">
+			<button type="button" class="mode-tab" id="btn-mode-live" aria-pressed="true">
+				<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<rect x="2" y="2.5" width="12" height="11" rx="1"/>
+					<line x1="2" y1="6" x2="14" y2="6"/>
+				</svg>
+				Live Site View
+			</button>
+			<button type="button" class="mode-tab" id="btn-mode-editor" aria-pressed="false">
+				<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<rect x="2" y="2.5" width="4" height="11"/>
+					<rect x="6" y="2.5" width="8" height="5.5"/>
+					<rect x="6" y="8" width="8" height="5.5"/>
+				</svg>
+				Inside Gutenberg Editor
+			</button>
+		</div>
+
+		<button type="button" class="motion-toggle" id="btn-reduced-motion" aria-pressed="false">
+			<span class="motion-dot" aria-hidden="true"></span>
+			<span id="motion-toggle-label">Reduced Motion: Off</span>
+		</button>
+	</div>
+
+	<!-- =====================================================
+	     MODE 1: LIVE COMMERCIAL ARCHITECTURE SITE VIEW
+	     ===================================================== -->
+	<div id="view-live" class="view-panel">
+		<header class="site-header">
+			<div class="site-header__inner">
+				<a href="#top" class="brand-lockup" id="top">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+						<rect x="2" y="2" width="20" height="20"/>
+						<line x1="2" y1="14" x2="22" y2="14"/>
+						<line x1="12" y1="2" x2="12" y2="22"/>
+						<rect x="14" y="4" width="6" height="8" fill="#B84A27" stroke="none"/>
+					</svg>
+					<span class="brand-lockup__name">Alder &amp; Stone Builders</span>
+				</a>
+				<nav class="site-nav" aria-label="Primary Navigation">
+					<a href="#portfolio">Portfolio</a>
+					<a href="#architecture">Materiality</a>
+					<a href="#delivery">Delivery Phases</a>
+					<a href="#estimator">Scope a Project</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main-content">
+			<!-- Full-Bleed Architectural Hero -->
+			<section class="hero" aria-label="Commercial Design-Build Hero">
+				<img class="hero__media" src="./assets/alder-stone-hero.jpg" width="1376" height="768" fetchpriority="high" alt="Contemporary Southwest commercial office building with board-formed concrete walls, cedar louvers, and desert landscaping">
+				<div class="hero__scrim" aria-hidden="true"></div>
+				<div class="hero__content">
+					<div class="hero__grid">
+						<div>
+							<h1 class="hero__title">Commercial structures built for desert permanence.</h1>
+							<p class="hero__lead">Alder &amp; Stone delivers ground-up architectural concrete, structural steel, and adaptive-reuse workplaces across Arizona with open-book pre-construction and disciplined field execution.</p>
+							<div class="hero__actions">
+								<a href="#portfolio" class="btn btn--terracotta">Explore Portfolio</a>
+								<a href="#estimator" class="btn btn--light-outline">Scope a Project</a>
+							</div>
+						</div>
+						<div class="hero__coords tabular">
+							<div>Southwest Commercial Division</div>
+							<div>Concrete · Structural Steel · Reuse</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Horizontal Architectural Index Strip -->
+			<section class="index-strip" aria-label="Commercial Delivery Benchmarks">
+				<div class="index-strip__grid">
+					<div class="index-strip__cell">
+						<div class="index-strip__value tabular">193,900 SF</div>
+						<div class="index-strip__label">Featured Portfolio Area</div>
+					</div>
+					<div class="index-strip__cell">
+						<div class="index-strip__value tabular">4 Sectors</div>
+						<div class="index-strip__label">Office, Reuse, Civic, Industrial</div>
+					</div>
+					<div class="index-strip__cell">
+						<div class="index-strip__value tabular">0 Shortcodes</div>
+						<div class="index-strip__label">Native WordPress 6.6+ Blocks</div>
+					</div>
+					<div class="index-strip__cell">
+						<div class="index-strip__value tabular">Open-Book</div>
+						<div class="index-strip__label">Pre-Construction Trade Bidding</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Selected Commercial Portfolio with Working Sector Filter -->
+			<section class="section" id="portfolio">
+				<div class="container">
+					<div class="section-head">
+						<h2>Selected Commercial Portfolio</h2>
+						<div class="filter-bar" role="group" aria-label="Filter projects by commercial sector">
+							<button type="button" class="filter-btn" data-sector="all" aria-pressed="true">All (4)</button>
+							<button type="button" class="filter-btn" data-sector="Commercial Office" aria-pressed="false">Commercial Office</button>
+							<button type="button" class="filter-btn" data-sector="Adaptive Reuse" aria-pressed="false">Adaptive Reuse</button>
+							<button type="button" class="filter-btn" data-sector="Civic & Medical" aria-pressed="false">Civic &amp; Medical</button>
+							<button type="button" class="filter-btn" data-sector="Light Industrial" aria-pressed="false">Light Industrial</button>
+						</div>
+					</div>
+					<p class="filter-status tabular" id="portfolio-status" aria-live="polite">Showing 4 of 4 featured commercial projects.</p>
+
+					<div class="portfolio-grid" id="portfolio-grid">
+						<!-- Populated once on init from structured JS dataset matching as_project CPT -->
+					</div>
+				</div>
+			</section>
+
+			<!-- Architectural Materiality Split Spread (Zero captions under photograph) -->
+			<section class="section section--surface" id="architecture">
+				<div class="container">
+					<div class="arch-spread" data-as-reveal="true">
+						<div class="arch-spread__photo">
+							<img src="./assets/alder-stone-interior.jpg" width="1264" height="848" loading="lazy" alt="Adaptive-reuse commercial office interior featuring exposed black steel trusses, timber ceiling deck, and cantilevered oak mezzanine">
+						</div>
+						<div class="arch-spread__body">
+							<div>
+								<h2>Engineered for desert heat, long span, and field durability.</h2>
+								<p>Every commercial shell begins with thermal mass modeling, structural steel clash resolution, and direct subcontractor bid leveling before the first footing is poured.</p>
+							</div>
+							<div class="trade-rows">
+								<div class="trade-row">
+									<span class="trade-row__code">DIV 03 · 04</span>
+									<span class="trade-row__text">Board-formed architectural concrete cores and kiln-fired masonry screens.</span>
+								</div>
+								<div class="trade-row">
+									<span class="trade-row__code">DIV 05 · 06</span>
+									<span class="trade-row__text">Exposed structural steel trusses, cantilevered mezzanines, and white oak millwork.</span>
+								</div>
+								<div class="trade-row">
+									<span class="trade-row__code">DIV 08 · 23</span>
+									<span class="trade-row__text">Thermally broken curtain-wall glazing calibrated for Southwest solar gain.</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Interactive Four-Stage Phase Timeline -->
+			<section class="section" id="delivery">
+				<div class="container">
+					<div class="section-head">
+						<h2>Four-Stage Delivery Discipline</h2>
+						<p>Select any stage below to inspect the milestone gate, field deliverables, and trade coordination sequence.</p>
+					</div>
+
+					<div class="phase-grid" role="group" aria-label="Construction Delivery Phases" id="phase-controls">
+						<!-- Rendered once on init -->
+					</div>
+
+					<div class="phase-detail" id="phase-detail" aria-live="polite">
+						<!-- Active phase gate details updated in place -->
+					</div>
+				</div>
+			</section>
+
+			<!-- Non-Contact Interactive "Scope a Project" Estimator -->
+			<section class="section section--surface" id="estimator">
+				<div class="container">
+					<div class="section-head">
+						<h2>Scope a Commercial Project</h2>
+						<p>Benchmark typology, gross area, and structural system to generate an indicative commercial timeline and trade package checklist directly in the browser.</p>
+					</div>
+
+					<div class="estimator" data-as-reveal="true">
+						<div class="estimator__controls">
+							<div class="control-group">
+								<label for="est-sector">
+									<span>Building Sector</span>
+									<span id="est-sector-code">COM-OFF</span>
+								</label>
+								<select id="est-sector">
+									<option value="Commercial Office">Commercial Office</option>
+									<option value="Adaptive Reuse">Adaptive Reuse</option>
+									<option value="Civic & Medical">Civic &amp; Medical</option>
+									<option value="Light Industrial">Light Industrial</option>
+								</select>
+							</div>
+
+							<div class="control-group">
+								<label for="est-sqft">
+									<span>Gross Building Area</span>
+									<span id="est-sqft-label" class="tabular">45,000 SF</span>
+								</label>
+								<input type="range" id="est-sqft" min="15000" max="120000" step="5000" value="45000" aria-valuetext="45,000 square feet">
+							</div>
+
+							<div class="control-group">
+								<label for="est-system">
+									<span>Primary Structural System</span>
+									<span>CSI DIV 03 / 05</span>
+								</label>
+								<select id="est-system">
+									<option value="Board-Formed Concrete & Steel">Board-Formed Concrete &amp; Steel</option>
+									<option value="Adaptive Steel Truss & Timber">Adaptive Steel Truss &amp; Timber</option>
+									<option value="Travertine Rainscreen & Steel">Travertine Rainscreen &amp; Steel</option>
+									<option value="Tilt-Up Architectural Concrete">Tilt-Up Architectural Concrete</option>
+								</select>
+							</div>
+
+							<fieldset class="control-fieldset">
+								<legend>
+									<span>Delivery Method</span>
+									<span>Contract Structure</span>
+								</legend>
+								<div class="radio-row">
+									<button type="button" class="choice-btn" data-delivery="Design-Build" aria-pressed="true">Design-Build</button>
+									<button type="button" class="choice-btn" data-delivery="CM at Risk" aria-pressed="false">CM at Risk</button>
+									<button type="button" class="choice-btn" data-delivery="Open-Book GMP" aria-pressed="false">Open-Book GMP</button>
+								</div>
+							</fieldset>
+						</div>
+
+						<div class="estimator__readout">
+							<div>
+								<div class="readout-metrics">
+									<div class="readout-cell">
+										<div class="readout-cell__label">Indicative Total Schedule</div>
+										<div class="readout-cell__val tabular" id="out-total-months">13 to 15 Mos</div>
+									</div>
+									<div class="readout-cell">
+										<div class="readout-cell__label">Pre-Construction Window</div>
+										<div class="readout-cell__val tabular" id="out-precon">6 to 8 Wks</div>
+									</div>
+									<div class="readout-cell">
+										<div class="readout-cell__label">Core Shell &amp; Dry-In</div>
+										<div class="readout-cell__val tabular" id="out-shell">7.0 Mos</div>
+									</div>
+									<div class="readout-cell">
+										<div class="readout-cell__label">Inspection Hold Points</div>
+										<div class="readout-cell__val tabular" id="out-gates">14 Gates</div>
+									</div>
+								</div>
+
+								<ul class="checklist" id="out-checklist">
+									<!-- Dynamic trade checklist -->
+								</ul>
+							</div>
+
+							<div class="estimator__actions">
+								<button type="button" class="btn btn--ink" id="btn-copy-spec">
+									<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+										<rect x="5" y="5" width="9" height="9"/>
+										<path d="M11 5V2H2v9h3"/>
+									</svg>
+									Copy Spec Checklist
+								</button>
+								<span class="copy-status" id="copy-status" aria-live="polite">Client-side specification preview only.</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="site-footer__inner">
+				<div>
+					<span class="brand-lockup__name">Alder &amp; Stone Builders</span>
+					<p class="site-footer__note">Concept build for a fictional commercial builder (Alder &amp; Stone Builders). Demonstrates custom WordPress Gutenberg block theme architecture and subtle motion.</p>
+				</div>
+				<div class="site-footer__meta">
+					WordPress Block Theme · theme.json v3 · Zero WPBakery · Reduced-Motion Safe
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<!-- =====================================================
+	     MODE 2: INSIDE WORDPRESS GUTENBERG BLOCK EDITOR
+	     ===================================================== -->
+	<div id="view-editor" class="view-panel" hidden>
+		<div class="wp-editor">
+			<div class="wp-topbar">
+				<div class="wp-topbar__left">
+					<div class="wp-mark" aria-hidden="true">W</div>
+					<span class="wp-doc-pill" id="wp-doc-pill">as_project · Sonoran Ridge Operations Center</span>
+					<span class="mono" style="font-size: 11px; color: #4A4E52;">Editor Walkthrough (Simulated)</span>
+				</div>
+				<div class="wp-topbar__right">
+					<span class="mono" style="font-size: 11px; color: #4A4E52;">ZERO WPBAKERY SHORTCODES · NATIVE BLOCK SCHEMA</span>
+					<button type="button" class="btn btn--ink" id="btn-return-live" style="padding: 8px 14px;">Back to Live Site</button>
+				</div>
+			</div>
+
+			<div class="wp-workspace">
+				<!-- Left Document Overview Tree -->
+				<aside class="wp-sidebar-left" aria-label="Block Document Overview">
+					<div class="wp-pane-title">Document Overview</div>
+					<ul class="wp-tree">
+						<li>
+							<button type="button" class="wp-tree-btn" data-select-block="ledger" aria-current="true">
+								<span>Project Spec Ledger</span>
+								<span class="wp-tree-btn__tag">custom</span>
+							</button>
+						</li>
+						<li>
+							<button type="button" class="wp-tree-btn" data-select-block="timeline" aria-current="false">
+								<span>Phase Timeline</span>
+								<span class="wp-tree-btn__tag">custom</span>
+							</button>
+						</li>
+					</ul>
+					<div style="margin-top: 24px; padding: 12px 10px; border-top: 1px solid #D5D0C7; font-size: 12px; color: #4A4E52; line-height: 1.55;">
+						Non-technical project coordinators edit structured fields in the right sidebar. Spacing, typography, and hairline geometry remain locked by <code>theme.json</code>.
+					</div>
+				</aside>
+
+				<!-- Center Block Editor Canvas -->
+				<main class="wp-canvas-wrap" aria-label="Simulated Gutenberg Block Canvas">
+					<div class="wp-canvas">
+						<h1 class="wp-canvas__title" id="ed-canvas-title" tabindex="-1">Sonoran Ridge Operations Center</h1>
+
+						<div class="wp-block-frame" id="ed-block-ledger" data-selected="true" tabindex="0" role="button" aria-pressed="true" aria-label="Select Project Spec Ledger block">
+							<div class="wp-block-header">
+								<span class="wp-block-tag">alder-stone/project-spec-ledger</span>
+								<span class="mono" style="font-size: 12px; color: #B84A27;" id="ed-out-code">AS-2026-01</span>
+							</div>
+							<div class="wp-ledger-grid">
+								<div class="wp-ledger-cell">
+									<span class="spec-pair__k">Sector</span>
+									<span class="spec-pair__v" id="ed-out-sector">Commercial Office</span>
+								</div>
+								<div class="wp-ledger-cell">
+									<span class="spec-pair__k">Gross Area</span>
+									<span class="spec-pair__v tabular" id="ed-out-sqft">42,500 SF</span>
+								</div>
+								<div class="wp-ledger-cell">
+									<span class="spec-pair__k">Schedule</span>
+									<span class="spec-pair__v tabular" id="ed-out-schedule">14 Months</span>
+								</div>
+								<div class="wp-ledger-cell">
+									<span class="spec-pair__k">Structural System</span>
+									<span class="spec-pair__v" id="ed-out-system">Board-Formed Concrete &amp; Steel</span>
+								</div>
+								<div class="wp-ledger-cell">
+									<span class="spec-pair__k">Delivery Model</span>
+									<span class="spec-pair__v" id="ed-out-delivery">Design-Build</span>
+								</div>
+								<div class="wp-ledger-cell">
+									<span class="spec-pair__k">Region</span>
+									<span class="spec-pair__v" id="ed-out-region">Scottsdale, AZ</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="wp-block-frame" id="ed-block-timeline" data-selected="false" tabindex="0" role="button" aria-pressed="false" aria-label="Select Phase Timeline block">
+							<div class="wp-block-header">
+								<span class="wp-block-tag">alder-stone/phase-timeline</span>
+								<span class="mono" style="font-size: 11px; color: #4A4E52;">4 STAGES</span>
+							</div>
+							<div class="wp-timeline-head" id="ed-out-tl-heading">Four-Stage Delivery Discipline</div>
+							<div class="wp-timeline-grid">
+								<div class="wp-timeline-cell">
+									<div class="wp-timeline-stage"><span class="num">01</span>Pre-Construction</div>
+									<div class="wp-timeline-win" id="ed-out-p1-win">Weeks 1 to 6</div>
+								</div>
+								<div class="wp-timeline-cell">
+									<div class="wp-timeline-stage"><span class="num">02</span>Permitting &amp; Sitework</div>
+									<div class="wp-timeline-win">Weeks 7 to 14</div>
+								</div>
+								<div class="wp-timeline-cell">
+									<div class="wp-timeline-stage"><span class="num">03</span>Structural &amp; Envelope</div>
+									<div class="wp-timeline-win">Months 4 to 11</div>
+								</div>
+								<div class="wp-timeline-cell">
+									<div class="wp-timeline-stage"><span class="num">04</span><span id="ed-out-p4-gate">Commissioning &amp; Handover</span></div>
+									<div class="wp-timeline-win">Months 12 to 14</div>
+								</div>
+							</div>
+						</div>
+
+						<div>
+							<div class="mono" style="font-size: 11px; color: #4A4E52; margin-bottom: 8px; text-transform: uppercase;">Serialized WordPress Block Output (Clean Database Storage)</div>
+							<pre class="wp-serialized" id="ed-serialized"></pre>
+						</div>
+					</div>
+				</main>
+
+				<!-- Right Block Inspector Sidebar -->
+				<aside class="wp-inspector" aria-label="Block Inspector Settings">
+					<div class="wp-inspector__tabs" role="group" aria-label="Inspector Panel Switcher">
+						<button type="button" class="wp-inspector__tab" id="tab-block-settings" aria-pressed="true">Block Settings</button>
+						<button type="button" class="wp-inspector__tab" id="tab-theme-tokens" aria-pressed="false">theme.json Tokens</button>
+					</div>
+
+					<div class="wp-inspector__body" id="inspector-block-panel">
+						<div id="fields-ledger">
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-code">Project Code (_as_project_code)</label>
+								<input type="text" id="in-code" value="AS-2026-01">
+							</div>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-sector">Sector (as_sector taxonomy)</label>
+								<select id="in-sector">
+									<option value="Commercial Office" selected>Commercial Office</option>
+									<option value="Adaptive Reuse">Adaptive Reuse</option>
+									<option value="Civic & Medical">Civic &amp; Medical</option>
+									<option value="Light Industrial">Light Industrial</option>
+								</select>
+							</div>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-sqft">Gross Area (_as_sqft)</label>
+								<input type="text" id="in-sqft" value="42,500 SF">
+							</div>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-schedule">Schedule Duration (_as_schedule)</label>
+								<input type="text" id="in-schedule" value="14 Months">
+							</div>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-system">Structural System</label>
+								<input type="text" id="in-system" value="Board-Formed Concrete & Steel">
+							</div>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-delivery">Delivery Model</label>
+								<select id="in-delivery">
+									<option value="Design-Build" selected>Design-Build</option>
+									<option value="CM at Risk">CM at Risk</option>
+									<option value="Open-Book GMP">Open-Book GMP</option>
+								</select>
+							</div>
+							<div class="wp-field">
+								<label for="in-region">Region (_as_location_region)</label>
+								<input type="text" id="in-region" value="Scottsdale, AZ">
+							</div>
+						</div>
+
+						<div id="fields-timeline" hidden>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-tl-heading">Timeline Section Heading</label>
+								<input type="text" id="in-tl-heading" value="Four-Stage Delivery Discipline">
+							</div>
+							<div class="wp-field" style="margin-bottom: 14px;">
+								<label for="in-p1-win">Stage 01 Window</label>
+								<input type="text" id="in-p1-win" value="Weeks 1 to 6">
+							</div>
+							<div class="wp-field">
+								<label for="in-p4-gate">Stage 04 Closeout Label</label>
+								<input type="text" id="in-p4-gate" value="Commissioning & Handover">
+							</div>
+						</div>
+					</div>
+
+					<div class="wp-inspector__body" id="inspector-tokens-panel" hidden>
+						<div class="mono" style="font-size: 11px; color: #4A4E52;">LOCKED PALETTE (custom: false)</div>
+						<div class="token-list">
+							<div class="token-swatch">
+								<span class="token-swatch__left"><span class="token-chip" style="background: #F2F0EC;"></span>Chalk Travertine</span>
+								<code class="mono" style="font-size: 11px;">#F2F0EC</code>
+							</div>
+							<div class="token-swatch">
+								<span class="token-swatch__left"><span class="token-chip" style="background: #FDFCFA;"></span>Warm Alabaster</span>
+								<code class="mono" style="font-size: 11px;">#FDFCFA</code>
+							</div>
+							<div class="token-swatch">
+								<span class="token-swatch__left"><span class="token-chip" style="background: #151718;"></span>Structural Ink</span>
+								<code class="mono" style="font-size: 11px;">#151718</code>
+							</div>
+							<div class="token-swatch">
+								<span class="token-swatch__left"><span class="token-chip" style="background: #B84A27;"></span>Kiln Terracotta</span>
+								<code class="mono" style="font-size: 11px;">#B84A27</code>
+							</div>
+							<div class="token-swatch">
+								<span class="token-swatch__left"><span class="token-chip" style="background: #D5D0C7;"></span>Structural Hairline</span>
+								<code class="mono" style="font-size: 11px;">#D5D0C7</code>
+							</div>
+						</div>
+						<div style="border-top: 1px solid #D5D0C7; padding-top: 14px; font-size: 13px; color: #4A4E52; line-height: 1.55;">
+							Fluid type scale (<code>Syne</code>, <code>IBM Plex Sans</code>, <code>IBM Plex Mono</code>) and <code>2px</code> corner radii are enforced globally through <code>theme.json</code> v3.
+						</div>
+					</div>
+				</aside>
+			</div>
+		</div>
+	</div>
+
+	<!-- Interactive Project Spec Drawer -->
+	<div class="drawer-backdrop" id="drawer-backdrop" hidden>
+		<div class="drawer" id="drawer-dialog" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+			<div class="drawer__bar">
+				<span class="mono" style="font-size: 12px; color: #B84A27;" id="drawer-code">AS-2026-01</span>
+				<button type="button" class="drawer__close" id="drawer-close">Close [Esc]</button>
+			</div>
+			<img class="drawer__photo" id="drawer-img" src="./assets/alder-stone-hero.jpg" width="1376" height="768" alt="Selected commercial project photograph">
+			<div class="drawer__body">
+				<h2 class="drawer__title" id="drawer-title">Sonoran Ridge Operations Center</h2>
+				<p id="drawer-summary" style="margin: 0; color: #4A4E52; font-size: 15px;"></p>
+
+				<div class="drawer__grid">
+					<div class="drawer__cell">
+						<span class="spec-pair__k">Sector</span>
+						<span class="spec-pair__v" id="drawer-sector"></span>
+					</div>
+					<div class="drawer__cell">
+						<span class="spec-pair__k">Gross Area</span>
+						<span class="spec-pair__v tabular" id="drawer-sqft"></span>
+					</div>
+					<div class="drawer__cell">
+						<span class="spec-pair__k">Schedule Duration</span>
+						<span class="spec-pair__v tabular" id="drawer-schedule"></span>
+					</div>
+					<div class="drawer__cell">
+						<span class="spec-pair__k">Delivery Model</span>
+						<span class="spec-pair__v" id="drawer-delivery"></span>
+					</div>
+					<div class="drawer__cell">
+						<span class="spec-pair__k">Structural System</span>
+						<span class="spec-pair__v" id="drawer-system"></span>
+					</div>
+					<div class="drawer__cell">
+						<span class="spec-pair__k">Region</span>
+						<span class="spec-pair__v" id="drawer-region"></span>
+					</div>
+				</div>
+
+				<div>
+					<button type="button" class="btn btn--ink" id="drawer-open-editor">Inspect in Gutenberg Block Editor</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		(function () {
+			'use strict';
+
+			const PROJECTS = [
+				{
+					id: 'sonoran-ridge',
+					code: 'AS-2026-01',
+					title: 'Sonoran Ridge Operations Center',
+					sector: 'Commercial Office',
+					region: 'Scottsdale, AZ',
+					sqft: '42,500 SF',
+					schedule: '14 Months',
+					delivery: 'Design-Build',
+					system: 'Board-Formed Concrete & Steel',
+					image: './assets/alder-stone-hero.jpg',
+					width: 1376,
+					height: 768,
+					alt: 'Two-story commercial office building with board-formed concrete walls, cedar louvers, and desert landscaping',
+					summary: 'Ground-up regional operations headquarters engineered with deep solar overhangs, board-formed concrete shear walls, and native xeriscape courtyard drainage.'
+				},
+				{
+					id: 'roosevelt-mill',
+					code: 'AS-2025-14',
+					title: 'Roosevelt Mill Timber Pavilion',
+					sector: 'Adaptive Reuse',
+					region: 'Phoenix, AZ',
+					sqft: '28,800 SF',
+					schedule: '11 Months',
+					delivery: 'CM at Risk',
+					system: 'Adaptive Steel Truss & Timber',
+					image: './assets/alder-stone-interior.jpg',
+					width: 1264,
+					height: 848,
+					alt: 'Adaptive-reuse warehouse interior with exposed structural steel trusses, timber roof deck, and cantilevered oak mezzanine',
+					summary: 'Structural seismic upgrade and interior insertion of a cantilevered white-oak mezzanine inside a 1954 brick and steel warehouse shell.'
+				},
+				{
+					id: 'catalina-civic',
+					code: 'AS-2025-09',
+					title: 'Catalina Outpatient & Civic Wing',
+					sector: 'Civic & Medical',
+					region: 'Tucson, AZ',
+					sqft: '54,200 SF',
+					schedule: '17 Months',
+					delivery: 'Open-Book GMP',
+					system: 'Travertine Rainscreen & Steel',
+					image: './assets/alder-stone-civic.jpg',
+					width: 1376,
+					height: 768,
+					alt: 'Outpatient medical pavilion with honed travertine stone cladding, bronze sun louvers, and Palo Verde courtyard',
+					summary: 'Clinical-grade outpatient wing pairing honed limestone rainscreen panels with bronze brise-soleil shading and redundant hospital-grade HVAC filtration.'
+				},
+				{
+					id: 'salt-river-lab',
+					code: 'AS-2026-04',
+					title: 'Salt River Fabrication Lab',
+					sector: 'Light Industrial',
+					region: 'Tempe, AZ',
+					sqft: '68,400 SF',
+					schedule: '13 Months',
+					delivery: 'Design-Build',
+					system: 'Tilt-Up Architectural Concrete',
+					image: './assets/alder-stone-industrial.jpg',
+					width: 1376,
+					height: 768,
+					alt: 'Light-industrial fabrication facility featuring architectural concrete panels, terracotta screen wall, and glazed steel bays',
+					summary: 'High-bay commercial testing and fabrication facility combining heavy slab load tolerances, glazed steel service bays, and perforated terracotta screening.'
+				}
+			];
+
+			const PHASES = [
+				{
+					code: '01',
+					title: 'Pre-Construction',
+					window: 'Weeks 1 to 6',
+					desc: 'Geotechnical verification, BIM clash coordination, open-book subcontractor bid leveling, and early steel procurement.',
+					gate: 'Guaranteed Maximum Price Lock & Mobilization',
+					deliverables: '3D structural clash model, Division 03 to 26 bid ledger, critical-path schedule baseline',
+					trades: 'Geotechnical, Structural Engineering, Pre-Con Estimating'
+				},
+				{
+					code: '02',
+					title: 'Permitting & Sitework',
+					window: 'Weeks 7 to 14',
+					desc: 'Municipal plan check resolution, utility trenching, retention basin grading, and deep foundation pours for desert soils.',
+					gate: 'Municipal Foundation & Utility Inspection Sign-Off',
+					deliverables: 'Approved permit set, drilled-pier concrete logs, underground MEP rough-in clearance',
+					trades: 'Civil Grading, Wet Utilities, Structural Foundations'
+				},
+				{
+					code: '03',
+					title: 'Structural & Envelope',
+					window: 'Months 4 to 11',
+					desc: 'Board-formed concrete shear cores, exposed structural steel erection, curtain-wall glazing, and kiln-fired masonry screens.',
+					gate: 'Weather-Tight Dry-In & Envelope Commissioning',
+					deliverables: 'Steel torque testing reports, architectural concrete mockups, solar glazing verification',
+					trades: 'Architectural Concrete, Structural Steel, Glazing & Masonry'
+				},
+				{
+					code: '04',
+					title: 'Commissioning & Handover',
+					window: 'Months 12 to 14',
+					desc: 'HVAC test and balance, architectural oak millwork fit-out, zero-defect punch walks, and digital facility O&M manuals.',
+					gate: 'Certificate of Occupancy & Warranty Transfer',
+					deliverables: 'As-built BIM turnover, commissioning reports, 12-month seasonal thermal check',
+					trades: 'MEP Commissioning, Architectural Millwork, Closeout QA'
+				}
+			];
+
+			// 1. Render Portfolio Grid ONCE & toggle hidden on filter clicks
+			const portfolioGrid = document.getElementById('portfolio-grid');
+			const portfolioStatus = document.getElementById('portfolio-status');
+			const projectTiles = new Map();
+			let activeSector = 'all';
+
+			function buildPortfolioOnce() {
+				PROJECTS.forEach(function (proj) {
+					const tile = document.createElement('article');
+					tile.className = 'project-tile';
+					tile.setAttribute('data-as-reveal', 'true');
+					tile.setAttribute('data-project-id', proj.id);
+					tile.innerHTML =
+						'<div class="project-tile__frame">' +
+							'<img class="project-tile__img" src="' + proj.image + '" width="' + proj.width + '" height="' + proj.height + '" alt="' + proj.alt + '" loading="lazy">' +
+						'</div>' +
+						'<div class="project-tile__ledger">' +
+							'<div class="project-tile__top">' +
+								'<h3 class="project-tile__title">' + proj.title + '</h3>' +
+								'<span class="project-tile__code" data-field="code">' + proj.code + '</span>' +
+							'</div>' +
+							'<div class="project-tile__specs">' +
+								'<div><span class="spec-pair__k">Sector</span><span class="spec-pair__v" data-field="sector">' + proj.sector + '</span></div>' +
+								'<div><span class="spec-pair__k">Gross Area</span><span class="spec-pair__v tabular" data-field="sqft">' + proj.sqft + '</span></div>' +
+								'<div><span class="spec-pair__k">Schedule</span><span class="spec-pair__v tabular" data-field="schedule">' + proj.schedule + '</span></div>' +
+							'</div>' +
+							'<div class="project-tile__footer">' +
+								'<span class="project-tile__region" data-field="regionDelivery">' + proj.region + ' · ' + proj.delivery + '</span>' +
+								'<button type="button" class="spec-trigger" data-open-project="' + proj.id + '">Inspect Spec Ledger</button>' +
+							'</div>' +
+						'</div>';
+
+					tile.querySelector('[data-open-project]').addEventListener('click', function (e) {
+						openDrawer(proj.id, e.currentTarget);
+					});
+
+					portfolioGrid.appendChild(tile);
+					projectTiles.set(proj.id, tile);
+				});
+			}
+
+			function syncTileDom(proj) {
+				const tile = projectTiles.get(proj.id);
+				if (!tile) return;
+				tile.querySelector('[data-field="code"]').textContent = proj.code;
+				tile.querySelector('[data-field="sector"]').textContent = proj.sector;
+				tile.querySelector('[data-field="sqft"]').textContent = proj.sqft;
+				tile.querySelector('[data-field="schedule"]').textContent = proj.schedule;
+				tile.querySelector('[data-field="regionDelivery"]').textContent = proj.region + ' · ' + proj.delivery;
+			}
+
+			function applySectorFilter() {
+				let visibleCount = 0;
+				PROJECTS.forEach(function (proj) {
+					const tile = projectTiles.get(proj.id);
+					const matches = activeSector === 'all' || proj.sector === activeSector;
+					tile.hidden = !matches;
+					if (matches) visibleCount += 1;
+				});
+				portfolioGrid.classList.toggle('portfolio-grid--single', visibleCount === 1);
+				portfolioStatus.textContent = activeSector === 'all'
+					? 'Showing ' + visibleCount + ' of ' + PROJECTS.length + ' featured commercial projects.'
+					: 'Showing ' + visibleCount + (visibleCount === 1 ? ' project' : ' projects') + ' in ' + activeSector + '.';
+			}
+
+			document.querySelectorAll('.filter-btn').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					activeSector = btn.getAttribute('data-sector');
+					document.querySelectorAll('.filter-btn').forEach(function (b) {
+						b.setAttribute('aria-pressed', String(b === btn));
+					});
+					applySectorFilter();
+				});
+			});
+
+			buildPortfolioOnce();
+			applySectorFilter();
+
+			// 2. Project Spec Drawer (full modal a11y: inert background, focus trap, scroll lock, opener return)
+			const modeBar = document.getElementById('mode-bar');
+			const viewLive = document.getElementById('view-live');
+			const viewEditor = document.getElementById('view-editor');
+			const drawerBackdrop = document.getElementById('drawer-backdrop');
+			const drawerDialog = document.getElementById('drawer-dialog');
+			const drawerClose = document.getElementById('drawer-close');
+			let activeDrawerProject = PROJECTS[0];
+			let drawerOpener = null;
+
+			function getFocusable(container) {
+				return Array.from(
+					container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+				).filter(function (el) {
+					return !el.hidden && el.offsetParent !== null;
+				});
+			}
+
+			function openDrawer(projectId, openerEl) {
+				const found = PROJECTS.find(function (p) { return p.id === projectId; });
+				if (!found) return;
+				activeDrawerProject = found;
+				drawerOpener = openerEl || document.activeElement;
+
+				document.getElementById('drawer-code').textContent = found.code;
+				const img = document.getElementById('drawer-img');
+				img.src = found.image;
+				img.width = found.width;
+				img.height = found.height;
+				img.alt = found.alt;
+				document.getElementById('drawer-title').textContent = found.title;
+				document.getElementById('drawer-summary').textContent = found.summary;
+				document.getElementById('drawer-sector').textContent = found.sector;
+				document.getElementById('drawer-sqft').textContent = found.sqft;
+				document.getElementById('drawer-schedule').textContent = found.schedule;
+				document.getElementById('drawer-delivery').textContent = found.delivery;
+				document.getElementById('drawer-system').textContent = found.system;
+				document.getElementById('drawer-region').textContent = found.region;
+
+				modeBar.inert = true;
+				viewLive.inert = true;
+				viewEditor.inert = true;
+				document.body.style.overflow = 'hidden';
+				drawerBackdrop.hidden = false;
+				drawerClose.focus();
+			}
+
+			function closeDrawer(restoreFocus) {
+				drawerBackdrop.hidden = true;
+				modeBar.inert = false;
+				viewLive.inert = false;
+				viewEditor.inert = false;
+				document.body.style.overflow = '';
+				if (restoreFocus !== false && drawerOpener && typeof drawerOpener.focus === 'function') {
+					drawerOpener.focus();
+				}
+			}
+
+			drawerClose.addEventListener('click', function () { closeDrawer(true); });
+			drawerBackdrop.addEventListener('click', function (e) {
+				if (e.target === drawerBackdrop) closeDrawer(true);
+			});
+
+			document.addEventListener('keydown', function (e) {
+				if (drawerBackdrop.hidden) return;
+				if (e.key === 'Escape') {
+					e.preventDefault();
+					closeDrawer(true);
+					return;
+				}
+				if (e.key === 'Tab') {
+					const focusables = getFocusable(drawerDialog);
+					if (focusables.length === 0) return;
+					const first = focusables[0];
+					const last = focusables[focusables.length - 1];
+					if (e.shiftKey && document.activeElement === first) {
+						e.preventDefault();
+						last.focus();
+					} else if (!e.shiftKey && document.activeElement === last) {
+						e.preventDefault();
+						first.focus();
+					}
+				}
+			});
+
+			document.getElementById('drawer-open-editor').addEventListener('click', function () {
+				loadProjectIntoEditor(activeDrawerProject);
+				closeDrawer(false);
+				setMode('editor');
+				document.getElementById('ed-canvas-title').focus();
+			});
+
+			// 3. Interactive Phase Timeline (rendered once, updates aria-pressed in place to preserve focus)
+			const phaseControls = document.getElementById('phase-controls');
+			const phaseDetail = document.getElementById('phase-detail');
+			const phaseButtons = [];
+			let activePhaseIndex = 0;
+
+			function updatePhaseState() {
+				phaseButtons.forEach(function (btn, idx) {
+					btn.setAttribute('aria-pressed', String(idx === activePhaseIndex));
+				});
+				const current = PHASES[activePhaseIndex];
+				phaseDetail.innerHTML =
+					'<div><div class="phase-detail__label">Phase Hold Gate</div><div class="phase-detail__value">' + current.gate + '</div></div>' +
+					'<div><div class="phase-detail__label">Key Field Deliverables</div><div class="phase-detail__value">' + current.deliverables + '</div></div>' +
+					'<div><div class="phase-detail__label">Lead Trade Disciplines</div><div class="phase-detail__value">' + current.trades + '</div></div>';
+			}
+
+			PHASES.forEach(function (phase, idx) {
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'phase-step';
+				btn.setAttribute('aria-pressed', String(idx === activePhaseIndex));
+				btn.innerHTML =
+					'<span class="phase-step__title"><span class="phase-step__num">' + phase.code + '</span> ' + phase.title + '</span>' +
+					'<span class="phase-step__window">' + phase.window + '</span>' +
+					'<span class="phase-step__desc">' + phase.desc + '</span>';
+				btn.addEventListener('click', function () {
+					activePhaseIndex = idx;
+					updatePhaseState();
+				});
+				phaseControls.appendChild(btn);
+				phaseButtons.push(btn);
+			});
+			updatePhaseState();
+
+			// 4. Non-Contact Interactive Scope Estimator
+			const estSector = document.getElementById('est-sector');
+			const estSqft = document.getElementById('est-sqft');
+			const estSystem = document.getElementById('est-system');
+			const copyStatus = document.getElementById('copy-status');
+			let estDelivery = 'Design-Build';
+			let currentChecklistItems = [];
+
+			const SECTOR_FACTOR = {
+				'Commercial Office': { code: 'COM-OFF', base: 10, rate: 0.085, gates: 14 },
+				'Adaptive Reuse': { code: 'ADP-REU', base: 8.5, rate: 0.075, gates: 12 },
+				'Civic & Medical': { code: 'CIV-MED', base: 12, rate: 0.10, gates: 18 },
+				'Light Industrial': { code: 'LGT-IND', base: 9, rate: 0.065, gates: 11 }
+			};
+
+			function updateEstimator() {
+				const sf = Number(estSqft.value);
+				const sfFormatted = sf.toLocaleString('en-US');
+				const sector = estSector.value;
+				const cfg = SECTOR_FACTOR[sector];
+				const deliveryAdj = estDelivery === 'Design-Build' ? -1 : estDelivery === 'CM at Risk' ? 0 : 0.5;
+				const rawMonths = Math.max(9, Math.round(cfg.base + (sf / 1000) * cfg.rate + deliveryAdj));
+				const preconLow = sf >= 70000 ? 8 : 6;
+				const shellMonths = (rawMonths * 0.54).toFixed(1);
+
+				estSqft.setAttribute('aria-valuetext', sfFormatted + ' square feet');
+				document.getElementById('est-sector-code').textContent = cfg.code;
+				document.getElementById('est-sqft-label').textContent = sfFormatted + ' SF';
+				document.getElementById('out-total-months').textContent = rawMonths + ' to ' + (rawMonths + 2) + ' Mos';
+				document.getElementById('out-precon').textContent = preconLow + ' to ' + (preconLow + 2) + ' Wks';
+				document.getElementById('out-shell').textContent = shellMonths + ' Mos';
+				document.getElementById('out-gates').textContent = cfg.gates + ' Gates';
+				copyStatus.textContent = 'Client-side specification preview only.';
+
+				currentChecklistItems = [
+					'Pre-construction BIM clash audit & open-book bid leveling (' + estDelivery + ')',
+					'Primary structural package: ' + estSystem.value,
+					'Envelope solar-load calibration for ' + sfFormatted + ' SF ' + sector.toLowerCase(),
+					'Municipal permit expediting and ' + cfg.gates + ' documented inspection gates'
+				];
+				const list = document.getElementById('out-checklist');
+				list.innerHTML = currentChecklistItems.map(function (line) {
+					return '<li>' +
+						'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#B84A27" stroke-width="1.75" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>' +
+						'<span>' + line + '</span></li>';
+				}).join('');
+			}
+
+			estSector.addEventListener('change', updateEstimator);
+			estSqft.addEventListener('input', updateEstimator);
+			estSystem.addEventListener('change', updateEstimator);
+			document.querySelectorAll('.choice-btn').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					estDelivery = btn.getAttribute('data-delivery');
+					document.querySelectorAll('.choice-btn').forEach(function (b) {
+						b.setAttribute('aria-pressed', String(b === btn));
+					});
+					updateEstimator();
+				});
+			});
+			updateEstimator();
+
+			document.getElementById('btn-copy-spec').addEventListener('click', function () {
+				const sfFormatted = Number(estSqft.value).toLocaleString('en-US');
+				const lines = [
+					'Alder & Stone Commercial Scope Summary (Concept Preview)',
+					'Sector: ' + estSector.value,
+					'Gross Area: ' + sfFormatted + ' SF',
+					'Structural System: ' + estSystem.value,
+					'Delivery Method: ' + estDelivery,
+					'Indicative Schedule: ' + document.getElementById('out-total-months').textContent,
+					'Pre-Construction Window: ' + document.getElementById('out-precon').textContent,
+					'Core Shell & Dry-In: ' + document.getElementById('out-shell').textContent,
+					'Inspection Hold Points: ' + document.getElementById('out-gates').textContent,
+					'',
+					'Recommended Scope Checklist:'
+				].concat(currentChecklistItems.map(function (item) { return '- ' + item; }));
+
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(lines.join('\n')).then(function () {
+						copyStatus.textContent = 'Specification summary copied to clipboard.';
+					}).catch(function () {
+						copyStatus.textContent = 'Copy unavailable in this browser.';
+					});
+				} else {
+					copyStatus.textContent = 'Copy unavailable in this browser.';
+				}
+			});
+
+			// 5. Mode Switcher (Live Site <-> Inside Gutenberg Editor)
+			const btnLive = document.getElementById('btn-mode-live');
+			const btnEditor = document.getElementById('btn-mode-editor');
+
+			function setMode(mode) {
+				const isEditor = mode === 'editor';
+				viewLive.hidden = isEditor;
+				viewEditor.hidden = !isEditor;
+				btnLive.setAttribute('aria-pressed', String(!isEditor));
+				btnEditor.setAttribute('aria-pressed', String(isEditor));
+				window.scrollTo({ top: 0, behavior: 'auto' });
+			}
+
+			btnLive.addEventListener('click', function () { setMode('live'); });
+			btnEditor.addEventListener('click', function () { setMode('editor'); });
+			document.getElementById('btn-return-live').addEventListener('click', function () {
+				setMode('live');
+				btnLive.focus();
+			});
+
+			// 6. Gutenberg Block Editor Live Binding (wired to active project + keyboard accessible)
+			let selectedBlock = 'ledger';
+			let activeEditorProject = PROJECTS[0];
+			const inCode = document.getElementById('in-code');
+			const inSector = document.getElementById('in-sector');
+			const inSqft = document.getElementById('in-sqft');
+			const inSchedule = document.getElementById('in-schedule');
+			const inSystem = document.getElementById('in-system');
+			const inDelivery = document.getElementById('in-delivery');
+			const inRegion = document.getElementById('in-region');
+			const inTlHeading = document.getElementById('in-tl-heading');
+			const inP1Win = document.getElementById('in-p1-win');
+			const inP4Gate = document.getElementById('in-p4-gate');
+			const edBlockLedger = document.getElementById('ed-block-ledger');
+			const edBlockTimeline = document.getElementById('ed-block-timeline');
+			const tabBlock = document.getElementById('tab-block-settings');
+			const tabTokens = document.getElementById('tab-theme-tokens');
+			const inspectorBlockPanel = document.getElementById('inspector-block-panel');
+			const inspectorTokensPanel = document.getElementById('inspector-tokens-panel');
+
+			function showInspectorPanel(panel) {
+				const isBlock = panel === 'block';
+				tabBlock.setAttribute('aria-pressed', String(isBlock));
+				tabTokens.setAttribute('aria-pressed', String(!isBlock));
+				inspectorBlockPanel.hidden = !isBlock;
+				inspectorTokensPanel.hidden = isBlock;
+			}
+
+			function loadProjectIntoEditor(proj) {
+				activeEditorProject = proj;
+				document.getElementById('wp-doc-pill').textContent = 'as_project · ' + proj.title;
+				document.getElementById('ed-canvas-title').textContent = proj.title;
+				inCode.value = proj.code;
+				inSector.value = proj.sector;
+				inSqft.value = proj.sqft;
+				inSchedule.value = proj.schedule;
+				inSystem.value = proj.system;
+				inDelivery.value = proj.delivery;
+				inRegion.value = proj.region;
+				selectEditorBlock('ledger');
+			}
+
+			function selectEditorBlock(blockKey) {
+				selectedBlock = blockKey;
+				const isLedger = blockKey === 'ledger';
+				edBlockLedger.setAttribute('data-selected', String(isLedger));
+				edBlockLedger.setAttribute('aria-pressed', String(isLedger));
+				edBlockTimeline.setAttribute('data-selected', String(!isLedger));
+				edBlockTimeline.setAttribute('aria-pressed', String(!isLedger));
+				document.getElementById('fields-ledger').hidden = !isLedger;
+				document.getElementById('fields-timeline').hidden = isLedger;
+				document.querySelectorAll('[data-select-block]').forEach(function (btn) {
+					btn.setAttribute('aria-current', String(btn.getAttribute('data-select-block') === blockKey));
+				});
+				showInspectorPanel('block');
+				syncEditorPreview();
+			}
+
+			function syncEditorPreview() {
+				document.getElementById('ed-out-code').textContent = inCode.value;
+				document.getElementById('ed-out-sector').textContent = inSector.value;
+				document.getElementById('ed-out-sqft').textContent = inSqft.value;
+				document.getElementById('ed-out-schedule').textContent = inSchedule.value;
+				document.getElementById('ed-out-system').textContent = inSystem.value;
+				document.getElementById('ed-out-delivery').textContent = inDelivery.value;
+				document.getElementById('ed-out-region').textContent = inRegion.value;
+				document.getElementById('ed-out-tl-heading').textContent = inTlHeading.value;
+				document.getElementById('ed-out-p1-win').textContent = inP1Win.value;
+				document.getElementById('ed-out-p4-gate').textContent = inP4Gate.value;
+
+				// Sync structured project changes back to Live Site View dataset
+				if (activeEditorProject) {
+					activeEditorProject.code = inCode.value;
+					activeEditorProject.sector = inSector.value;
+					activeEditorProject.sqft = inSqft.value;
+					activeEditorProject.schedule = inSchedule.value;
+					activeEditorProject.system = inSystem.value;
+					activeEditorProject.delivery = inDelivery.value;
+					activeEditorProject.region = inRegion.value;
+					syncTileDom(activeEditorProject);
+					applySectorFilter();
+				}
+
+				const serialized = selectedBlock === 'ledger'
+					? '<!-- wp:alder-stone/project-spec-ledger ' + JSON.stringify({
+						projectCode: inCode.value,
+						sector: inSector.value,
+						squareFootage: inSqft.value,
+						schedule: inSchedule.value,
+						structuralSystem: inSystem.value,
+						deliveryMethod: inDelivery.value,
+						locationRegion: inRegion.value
+					}) + ' /-->'
+					: '<!-- wp:alder-stone/phase-timeline ' + JSON.stringify({
+						heading: inTlHeading.value,
+						stageOneWindow: inP1Win.value,
+						closeoutGate: inP4Gate.value
+					}) + ' /-->';
+
+				document.getElementById('ed-serialized').textContent = serialized;
+			}
+
+			[inCode, inSector, inSqft, inSchedule, inSystem, inDelivery, inRegion, inTlHeading, inP1Win, inP4Gate].forEach(function (el) {
+				el.addEventListener('input', syncEditorPreview);
+				el.addEventListener('change', syncEditorPreview);
+			});
+
+			function bindBlockActivation(el, key) {
+				el.addEventListener('click', function () { selectEditorBlock(key); });
+				el.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						selectEditorBlock(key);
+					}
+				});
+			}
+
+			bindBlockActivation(edBlockLedger, 'ledger');
+			bindBlockActivation(edBlockTimeline, 'timeline');
+
+			document.querySelectorAll('[data-select-block]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					selectEditorBlock(btn.getAttribute('data-select-block'));
+				});
+			});
+
+			tabBlock.addEventListener('click', function () { showInspectorPanel('block'); });
+			tabTokens.addEventListener('click', function () { showInspectorPanel('tokens'); });
+			syncEditorPreview();
+
+			// 7. Subtle Motion & Reduced-Motion Preference Toggle
+			const btnReduced = document.getElementById('btn-reduced-motion');
+			const reducedLabel = document.getElementById('motion-toggle-label');
+			const mediaReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+			let osReduced = Boolean(mediaReduced && mediaReduced.matches);
+			let userReduced = osReduced;
+			let revealObserver = null;
+
+			function disconnectMotion() {
+				if (revealObserver) {
+					revealObserver.disconnect();
+					revealObserver = null;
+				}
+				document.documentElement.classList.remove('as-motion-active');
+				document.querySelectorAll('[data-as-reveal]').forEach(function (el) {
+					el.classList.remove('is-entering');
+					el.classList.add('is-settled');
+				});
+			}
+
+			function armMotion() {
+				if (!('IntersectionObserver' in window)) return;
+				disconnectMotion();
+				document.documentElement.classList.add('as-motion-active');
+				const revealTargets = Array.from(document.querySelectorAll('[data-as-reveal]'));
+				revealObserver = new IntersectionObserver(function (entries) {
+					entries.forEach(function (entry) {
+						if (!entry.isIntersecting) return;
+						entry.target.classList.remove('is-entering');
+						entry.target.classList.add('is-settled');
+						revealObserver.unobserve(entry.target);
+					});
+				}, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+
+				revealTargets.forEach(function (node) {
+					if (node.getBoundingClientRect().top > window.innerHeight * 0.95) {
+						node.classList.remove('is-settled');
+						node.classList.add('is-entering');
+						revealObserver.observe(node);
+					} else {
+						node.classList.remove('is-entering');
+						node.classList.add('is-settled');
+					}
+				});
+			}
+
+			function applyMotionState() {
+				const effectiveReduced = osReduced || userReduced;
+				document.documentElement.dataset.reducedMotion = String(effectiveReduced);
+				btnReduced.setAttribute('aria-pressed', String(effectiveReduced));
+				btnReduced.disabled = osReduced;
+				if (osReduced) {
+					reducedLabel.textContent = 'Reduced Motion: On (System)';
+				} else {
+					reducedLabel.textContent = effectiveReduced ? 'Reduced Motion: On' : 'Reduced Motion: Off';
+				}
+				if (effectiveReduced) {
+					disconnectMotion();
+				} else {
+					armMotion();
+				}
+			}
+
+			btnReduced.addEventListener('click', function () {
+				if (osReduced) return;
+				userReduced = !userReduced;
+				applyMotionState();
+			});
+
+			if (mediaReduced && typeof mediaReduced.addEventListener === 'function') {
+				mediaReduced.addEventListener('change', function (e) {
+					osReduced = e.matches;
+					userReduced = e.matches;
+					applyMotionState();
+				});
+			}
+
+			applyMotionState();
+		})();
+	</script>
+</body>
+</html>

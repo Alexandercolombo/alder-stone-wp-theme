@@ -1,0 +1,132 @@
+/*
+Theme Name: Alder & Stone
+Theme URI: https://example.invalid/alder-stone-concept
+Author: Alexander Colombo
+Author URI: https://example.invalid
+Description: Concept WordPress block theme for a fictional Southwest commercial construction and design-build firm. Built with native Gutenberg blocks, theme.json v3 tokens, conditional asset loading, and reduced-motion-safe architectural reveals.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 6.8
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: alder-stone
+Tags: block-themes, full-site-editing, portfolio, accessibility-ready
+*/
+
+:root {
+	--as-ground: #F2F0EC;
+	--as-surface: #FDFCFA;
+	--as-stone: #E6E2DA;
+	--as-ink: #151718;
+	--as-ink-muted: #4A4E52;
+	--as-accent: #B84A27;
+	--as-accent-deep: #96391B;
+	--as-hairline: #D5D0C7;
+	--as-radius: 2px;
+	--as-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--as-ground);
+	color: var(--as-ink);
+	scroll-behavior: smooth;
+	scrollbar-color: var(--as-hairline) var(--as-ground);
+	scrollbar-width: thin;
+}
+
+html[data-reduced-motion="true"] {
+	scroll-behavior: auto;
+}
+
+body {
+	margin: 0;
+	background-color: var(--as-ground);
+	color: var(--as-ink);
+	font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background-color: var(--as-accent);
+	color: var(--as-surface);
+}
+
+:focus-visible {
+	outline: 2px solid var(--as-accent);
+	outline-offset: 3px;
+}
+
+a {
+	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--as-ground);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--as-hairline);
+	border: 2px solid var(--as-ground);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--as-ink-muted);
+}
+
+.as-hairline-top {
+	border-top: 1px solid var(--as-hairline);
+}
+
+.as-hairline-bottom {
+	border-bottom: 1px solid var(--as-hairline);
+}
+
+.as-mono-meta {
+	font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Authored architectural settlement: always visible by default, never trapped at opacity: 0 */
+[data-as-reveal] {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	transition: transform 0.7s var(--as-ease-out-expo);
+}
+
+.as-motion-active [data-as-reveal].is-entering {
+	transform: translate3d(0, 14px, 0);
+}
+
+.as-motion-active [data-as-reveal].is-settled {
+	transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	[data-as-reveal],
+	.as-motion-active [data-as-reveal].is-entering,
+	.as-motion-active [data-as-reveal].is-settled {
+		transform: none !important;
+		transition: none !important;
+	}
+}
