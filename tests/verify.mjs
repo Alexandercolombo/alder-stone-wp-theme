@@ -235,7 +235,11 @@ check('slides/slide-1.html uses flat hero scrim without linear-gradient', !/line
 for (const slideRel of ['slides/slide-1.html', 'slides/slide-2.html', 'slides/slide-3.html']) {
 	const html = readText(slideRel);
 	check(`${slideRel} locks 1600px x 1200px overflow:hidden canvas`, /width:\s*1600px;/.test(html) && /height:\s*1200px;/.test(html) && /overflow:\s*hidden;/.test(html));
-	check(`${slideRel} enforces 72px safe padding`, /padding:\s*72px;/.test(html));
+	if (slideRel === 'slides/slide-1.html') {
+		check(`${slideRel} uses full-bleed dark showcase framing`, /#0F1114/i.test(html) && /padding:\s*34px\s+44px\s+42px;/.test(html));
+	} else {
+		check(`${slideRel} enforces 72px safe padding`, /padding:\s*72px;/.test(html));
+	}
 }
 
 // 8. Global copy & policy checks across all public-facing files

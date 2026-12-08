@@ -10,12 +10,18 @@
 	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 	<style>
 		:root {
-			--ground: #F2F0EC;
+			--obsidian: #0F1114;
+			--obsidian-bar: #111315;
+			--obsidian-chrome: #191D23;
+			--limestone: #ECEAE4;
 			--surface: #FDFCFA;
 			--ink: #151718;
-			--muted: #4A4E52;
-			--accent: #B84A27;
-			--hairline: #D5D0C7;
+			--muted: #464A4E;
+			--ivory: #F5F3EE;
+			--ivory-muted: #B9B6AE;
+			--accent: #C24B22;
+			--hairline: #CFCAC0;
+			--hairline-dark: #2B3038;
 		}
 		*, *::before, *::after { box-sizing: border-box; }
 		html, body {
@@ -24,100 +30,151 @@
 			width: 1600px;
 			height: 1200px;
 			overflow: hidden;
-			background: var(--ground);
-			color: var(--ink);
+			background: var(--obsidian);
+			color: var(--ivory);
 			font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 			-webkit-font-smoothing: antialiased;
 		}
 		::selection { background: var(--accent); color: var(--surface); }
+
 		.slide {
 			width: 1600px;
 			height: 1200px;
-			padding: 72px;
-			display: grid;
-			grid-template-rows: auto 1fr auto;
-			gap: 32px;
+			padding: 34px 44px 42px;
+			display: flex;
+			flex-direction: column;
+			gap: 22px;
+			background: var(--obsidian);
 			overflow: hidden;
 		}
-		.head {
+
+		/* Compact Architectural Metadata Strip */
+		.meta-strip {
+			height: 40px;
 			display: flex;
+			align-items: center;
 			justify-content: space-between;
-			align-items: flex-end;
-			padding-bottom: 24px;
-			border-bottom: 1px solid var(--hairline);
-			gap: 32px;
+			gap: 24px;
+			flex-shrink: 0;
 		}
-		.head h1 {
-			font-family: "Syne", sans-serif;
-			font-weight: 700;
-			font-size: 46px;
-			line-height: 1.04;
-			letter-spacing: -0.025em;
-			margin: 0;
-		}
-		.head__sub {
-			font-size: 20px;
-			color: var(--muted);
-			margin: 10px 0 0;
-			font-weight: 400;
-		}
-		.head__right {
-			text-align: right;
+		.meta-strip__left {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
 			font-family: "IBM Plex Mono", monospace;
 			font-size: 13px;
+			font-weight: 500;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--ivory);
+		}
+		.meta-strip__sep {
+			color: var(--accent);
+		}
+		.meta-strip__pill {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 12px;
+			font-weight: 500;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
-			color: var(--muted);
-			line-height: 1.75;
-			font-variant-numeric: tabular-nums;
-		}
-		.head__tag {
-			color: var(--accent);
-			font-weight: 500;
-		}
-
-		/* Main Device Composition */
-		.stage {
-			display: grid;
-			grid-template-columns: 1052px 372px;
-			gap: 32px;
-			min-height: 0;
-		}
-
-		.desktop-frame {
-			background: var(--surface);
-			border: 1px solid var(--hairline);
+			color: var(--ivory);
+			background: #1A1E24;
+			border: 1px solid #353B45;
+			border-left: 3px solid var(--accent);
 			border-radius: 2px;
-			display: grid;
-			grid-template-rows: 38px 1fr 84px;
+			padding: 8px 16px;
+		}
+
+		/* Full-Bleed Overlapping Device Stage (~85%+ canvas presence) */
+		.stage {
+			position: relative;
+			flex: 1;
+			min-height: 0;
+			width: 100%;
+		}
+
+		/* Desktop Browser Showcase Window */
+		.desktop-frame {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 1180px;
+			height: 1004px;
+			background: var(--surface);
+			border: 1px solid #323740;
+			border-radius: 6px;
 			overflow: hidden;
+			display: grid;
+			grid-template-rows: 40px 66px 1fr 118px;
+			box-shadow: 0 28px 72px rgba(0, 0, 0, 0.56);
 		}
 		.chrome-bar {
-			background: #F7F5F0;
-			border-bottom: 1px solid var(--hairline);
-			padding: 0 18px;
+			background: var(--obsidian-chrome);
+			border-bottom: 1px solid var(--hairline-dark);
+			padding: 0 20px;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			font-family: "IBM Plex Mono", monospace;
 			font-size: 11px;
-			letter-spacing: 0.06em;
-			color: var(--muted);
+			letter-spacing: 0.08em;
+			color: var(--ivory-muted);
 		}
 		.chrome-dots {
 			display: inline-flex;
-			gap: 7px;
+			gap: 8px;
 		}
 		.chrome-dot {
 			width: 9px;
 			height: 9px;
-			border: 1px solid #BDB7AC;
+			border: 1px solid #525965;
 			border-radius: 1px;
 		}
+
+		/* Crisp Dark Architectural Navigation Bar */
+		.site-nav-bar {
+			background: var(--obsidian-bar);
+			border-bottom: 1px solid #262A2E;
+			padding: 0 32px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+		}
+		.mock-wordmark {
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 17px;
+			letter-spacing: -0.02em;
+			text-transform: uppercase;
+			color: var(--ivory);
+			display: inline-flex;
+			align-items: center;
+			gap: 11px;
+		}
+		.mock-links {
+			display: flex;
+			align-items: center;
+			gap: 26px;
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11.5px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: #DFDCD4;
+		}
+		.mock-nav-cta {
+			background: var(--accent);
+			color: var(--surface);
+			padding: 10px 18px;
+			border-radius: 2px;
+			font-weight: 500;
+		}
+
+		/* Sunlit Architectural Hero */
 		.hero-mock {
 			position: relative;
 			overflow: hidden;
-			background: #2B2A27;
+			background: var(--obsidian-bar);
 			display: flex;
 			align-items: flex-end;
 		}
@@ -127,77 +184,51 @@
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
-			object-position: center 45%;
+			object-position: center 42%;
 		}
 		.hero-mock__scrim {
 			position: absolute;
 			inset: 0;
-			background: rgba(21, 23, 24, 0.50);
+			background: rgba(15, 17, 20, 0.10);
 		}
-		.hero-mock__nav {
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			z-index: 2;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			padding: 18px 28px;
-			background: var(--ground);
-			border-bottom: 1px solid var(--hairline);
-		}
-		.mock-wordmark {
-			font-family: "Syne", sans-serif;
-			font-weight: 700;
-			font-size: 15px;
-			letter-spacing: -0.02em;
-			text-transform: uppercase;
-			color: var(--ink);
-			display: inline-flex;
-			align-items: center;
-			gap: 10px;
-		}
-		.mock-links {
-			display: flex;
-			gap: 22px;
-			font-family: "IBM Plex Mono", monospace;
-			font-size: 11px;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			color: var(--ink);
-		}
-		.hero-mock__copy {
+		.hero-mock__panel {
 			position: relative;
 			z-index: 2;
-			padding: 36px 36px 34px;
-			max-width: 720px;
+			margin: 0 0 36px 36px;
+			max-width: 790px;
+			background: rgba(15, 17, 20, 0.88);
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			border-left: 5px solid var(--accent);
+			border-radius: 2px;
+			padding: 34px 38px;
 		}
 		.hero-mock__title {
 			font-family: "Syne", sans-serif;
-			font-weight: 700;
-			font-size: 36px;
-			line-height: 1.06;
+			font-weight: 800;
+			font-size: 50px;
+			line-height: 1.03;
 			letter-spacing: -0.025em;
 			color: var(--surface);
-			margin: 0 0 12px;
+			margin: 0 0 14px;
 		}
 		.hero-mock__lead {
-			font-size: 16px;
-			line-height: 1.5;
-			color: #F2F0EC;
-			margin: 0 0 22px;
+			font-size: 17px;
+			line-height: 1.48;
+			color: #E4E1DA;
+			margin: 0 0 24px;
+			max-width: 650px;
 		}
 		.hero-mock__btns {
 			display: flex;
-			gap: 10px;
+			gap: 12px;
 		}
 		.mock-btn {
 			font-family: "IBM Plex Mono", monospace;
-			font-size: 11px;
+			font-size: 12.5px;
+			font-weight: 500;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
-			padding: 11px 18px;
+			padding: 14px 24px;
 			border-radius: 2px;
 		}
 		.mock-btn--primary {
@@ -205,18 +236,22 @@
 			color: var(--surface);
 		}
 		.mock-btn--ghost {
-			background: rgba(21, 23, 24, 0.28);
-			border: 1px solid rgba(253, 252, 250, 0.78);
+			background: rgba(17, 19, 21, 0.45);
+			border: 1px solid rgba(253, 252, 250, 0.72);
 			color: var(--surface);
 		}
+
+		/* Architectural Stat Strip (warm limestone, cleared of overlapping phone) */
 		.hero-strip {
 			display: grid;
-			grid-template-columns: repeat(4, 1fr);
-			background: var(--surface);
+			grid-template-columns: 1.05fr 1fr 1fr 1.15fr;
+			background: var(--limestone);
+			color: var(--ink);
 			border-top: 1px solid var(--hairline);
+			padding-right: 76px;
 		}
 		.hero-strip__cell {
-			padding: 16px 20px;
+			padding: 18px 24px;
 			border-right: 1px solid var(--hairline);
 			display: flex;
 			flex-direction: column;
@@ -226,68 +261,125 @@
 		.hero-strip__val {
 			font-family: "Syne", sans-serif;
 			font-weight: 700;
-			font-size: 20px;
+			font-size: 26px;
 			font-variant-numeric: tabular-nums;
-			line-height: 1.1;
+			letter-spacing: -0.02em;
+			line-height: 1.08;
+			color: var(--ink);
 		}
 		.hero-strip__lbl {
 			font-family: "IBM Plex Mono", monospace;
-			font-size: 10px;
+			font-size: 10.5px;
 			letter-spacing: 0.06em;
 			text-transform: uppercase;
 			color: var(--muted);
-			margin-top: 4px;
+			margin-top: 6px;
 		}
 
-		/* Mobile Frame */
-		.mobile-frame {
-			background: var(--surface);
-			border: 1px solid var(--hairline);
-			border-radius: 2px;
-			display: grid;
-			grid-template-rows: 38px 270px 1fr;
+		/* Overlapping Foreground Dark-Bezel 390px Mobile Showcase */
+		.mobile-bezel {
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			width: 404px;
+			height: 924px;
+			background: #181C21;
+			border: 1px solid #3A404B;
+			border-radius: 22px;
+			padding: 10px;
+			box-shadow: -28px 24px 68px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
+			z-index: 5;
+		}
+		.mobile-screen {
+			width: 100%;
+			height: 100%;
+			border-radius: 13px;
 			overflow: hidden;
+			background: var(--surface);
+			color: var(--ink);
+			border: 1px solid #262B32;
+			display: grid;
+			grid-template-rows: 48px 376px 1fr;
+		}
+		.mobile-top {
+			background: var(--obsidian-bar);
+			color: var(--ivory);
+			border-bottom: 1px solid #262A2E;
+			padding: 0 18px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		.mobile-top__brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-family: "Syne", sans-serif;
+			font-weight: 700;
+			font-size: 13px;
+			letter-spacing: -0.01em;
+			text-transform: uppercase;
+			color: var(--ivory);
+		}
+		.mobile-top__meta {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 10.5px;
+			letter-spacing: 0.08em;
+			color: var(--ivory-muted);
 		}
 		.mobile-photo {
 			overflow: hidden;
 			border-bottom: 1px solid var(--hairline);
-			background: #E6E2DA;
+			background: #E0DDD4;
 		}
 		.mobile-photo img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
+			object-position: center 45%;
 			display: block;
 		}
 		.mobile-body {
-			padding: 24px 24px 20px;
+			padding: 24px 24px 22px;
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
+			background: var(--surface);
+		}
+		.mobile-eyebrow {
+			font-family: "IBM Plex Mono", monospace;
+			font-size: 11px;
+			font-weight: 500;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--accent);
+			margin-bottom: 8px;
 		}
 		.mobile-title {
 			font-family: "Syne", sans-serif;
-			font-weight: 700;
-			font-size: 22px;
-			line-height: 1.12;
+			font-weight: 800;
+			font-size: 26px;
+			line-height: 1.08;
 			letter-spacing: -0.02em;
-			margin: 0 0 8px;
+			color: var(--ink);
+			margin: 0 0 10px;
 		}
 		.mobile-sub {
 			font-size: 14px;
 			color: var(--muted);
-			line-height: 1.5;
+			line-height: 1.48;
 			margin: 0 0 18px;
 		}
 		.mobile-ledger {
-			border-top: 1px solid var(--hairline);
+			border-top: 2px solid var(--ink);
 		}
 		.mobile-ledger__row {
 			display: flex;
 			justify-content: space-between;
-			padding: 11px 0;
+			align-items: baseline;
+			padding: 12px 0;
 			border-bottom: 1px solid var(--hairline);
-			font-size: 13px;
+			font-size: 14px;
 		}
 		.mobile-ledger__k {
 			font-family: "IBM Plex Mono", monospace;
@@ -298,64 +390,41 @@
 		}
 		.mobile-ledger__v {
 			font-weight: 600;
+			color: var(--ink);
 			font-variant-numeric: tabular-nums;
 		}
 		.mobile-cta {
 			margin-top: 16px;
-			background: var(--ink);
+			background: var(--obsidian-bar);
 			color: var(--surface);
-			font-family: "IBM Plex Mono", monospace;
-			font-size: 11px;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			text-align: center;
-			padding: 12px;
-			border-radius: 2px;
-		}
-
-		/* Bottom Structural Strip */
-		.foot-ledger {
-			display: grid;
-			grid-template-columns: repeat(4, 1fr);
-			border-top: 1px solid var(--hairline);
-			border-bottom: 1px solid var(--hairline);
-			background: var(--surface);
-		}
-		.foot-cell {
-			padding: 20px 24px;
-			border-right: 1px solid var(--hairline);
-		}
-		.foot-cell:last-child { border-right: 0; }
-		.foot-cell__title {
+			border-left: 4px solid var(--accent);
 			font-family: "IBM Plex Mono", monospace;
 			font-size: 12px;
 			font-weight: 500;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
-			color: var(--accent);
-			margin-bottom: 6px;
-		}
-		.foot-cell__desc {
-			font-size: 14px;
-			color: var(--ink);
-			line-height: 1.4;
+			text-align: center;
+			padding: 14px 16px;
+			border-radius: 2px;
 		}
 	</style>
 </head>
 <body>
 	<main class="slide">
-		<header class="head">
-			<div>
-				<h1>Alder &amp; Stone Builders</h1>
-				<p class="head__sub">Custom WordPress Block Theme + Subtle Architectural Motion</p>
+		<header class="meta-strip">
+			<div class="meta-strip__left">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<rect x="2" y="2" width="20" height="20"/>
+					<line x1="2" y1="14" x2="22" y2="14"/>
+					<line x1="12" y1="2" x2="12" y2="22"/>
+					<rect x="14" y="4" width="6" height="8" fill="#C24B22" stroke="none"/>
+				</svg>
+				<span>Alder &amp; Stone Builders <span class="meta-strip__sep">·</span> WordPress Block Theme</span>
 			</div>
-			<div class="head__right">
-				<div class="head__tag">Concept Portfolio Specimen · 01 / 03</div>
-				<div>WordPress 6.6+ FSE · Native Gutenberg · Zero WPBakery</div>
-			</div>
+			<div class="meta-strip__pill">FSE + Custom Gutenberg Blocks</div>
 		</header>
 
-		<section class="stage">
+		<section class="stage" aria-label="Desktop and Mobile Theme Showcase">
 			<div class="desktop-frame">
 				<div class="chrome-bar">
 					<span class="chrome-dots">
@@ -363,30 +432,32 @@
 						<span class="chrome-dot"></span>
 						<span class="chrome-dot"></span>
 					</span>
-					<span>DESKTOP VIEWPORT · FRONT-PAGE.HTML BLOCK TEMPLATE</span>
+					<span>ALDER &amp; STONE · FRONT-PAGE.HTML BLOCK TEMPLATE</span>
 					<span>1440 PX GRID</span>
 				</div>
-				<div class="hero-mock">
-					<img src="./assets/alder-stone-hero.jpg" width="1376" height="768" alt="Contemporary Southwest commercial office building with board-formed concrete walls and cedar louvers">
-					<div class="hero-mock__scrim"></div>
-					<div class="hero-mock__nav">
-						<span class="mock-wordmark">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-								<rect x="2" y="2" width="20" height="20"/>
-								<line x1="2" y1="14" x2="22" y2="14"/>
-								<line x1="12" y1="2" x2="12" y2="22"/>
-								<rect x="14" y="4" width="6" height="8" fill="#B84A27" stroke="none"/>
-							</svg>
-							Alder &amp; Stone
-						</span>
-						<div class="mock-links">
-							<span>Portfolio</span>
-							<span>Materiality</span>
-							<span>Delivery</span>
-							<span>Scope Estimator</span>
-						</div>
+
+				<div class="site-nav-bar">
+					<span class="mock-wordmark">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
+							<rect x="2" y="2" width="20" height="20"/>
+							<line x1="2" y1="14" x2="22" y2="14"/>
+							<line x1="12" y1="2" x2="12" y2="22"/>
+							<rect x="14" y="4" width="6" height="8" fill="#C24B22" stroke="none"/>
+						</svg>
+						Alder &amp; Stone Builders
+					</span>
+					<div class="mock-links">
+						<span>Portfolio</span>
+						<span>Materiality</span>
+						<span>Delivery</span>
+						<span class="mock-nav-cta">Scope a Project</span>
 					</div>
-					<div class="hero-mock__copy">
+				</div>
+
+				<div class="hero-mock">
+					<img src="./assets/alder-stone-hero.jpg" width="1376" height="768" alt="Sunlit Southwest commercial office building with board-formed concrete walls and cedar louvers">
+					<div class="hero-mock__scrim"></div>
+					<div class="hero-mock__panel">
 						<div class="hero-mock__title">Commercial structures built for desert permanence.</div>
 						<p class="hero-mock__lead">Ground-up architectural concrete, structural steel, and adaptive-reuse workplaces delivered with open-book pre-construction.</p>
 						<div class="hero-mock__btns">
@@ -395,6 +466,7 @@
 						</div>
 					</div>
 				</div>
+
 				<div class="hero-strip">
 					<div class="hero-strip__cell">
 						<div class="hero-strip__val">193,900 SF</div>
@@ -405,8 +477,8 @@
 						<div class="hero-strip__lbl">Office · Reuse · Civic</div>
 					</div>
 					<div class="hero-strip__cell">
-						<div class="hero-strip__val">0 Shortcodes</div>
-						<div class="hero-strip__lbl">Native WP 6.6+ Blocks</div>
+						<div class="hero-strip__val">24 Years</div>
+						<div class="hero-strip__lbl">Southwest Commercial</div>
 					</div>
 					<div class="hero-strip__cell">
 						<div class="hero-strip__val">Open-Book</div>
@@ -415,60 +487,54 @@
 				</div>
 			</div>
 
-			<div class="mobile-frame">
-				<div class="chrome-bar">
-					<span>MOBILE · AS_PROJECT</span>
-					<span>390 PX</span>
-				</div>
-				<div class="mobile-photo">
-					<img src="./assets/alder-stone-interior.jpg" width="1264" height="848" alt="Adaptive-reuse timber and exposed steel commercial office interior">
-				</div>
-				<div class="mobile-body">
-					<div>
-						<div class="mobile-title">Roosevelt Mill Timber Pavilion</div>
-						<p class="mobile-sub">Seismic upgrade and cantilevered oak mezzanine inside a 1954 brick warehouse shell.</p>
-						<div class="mobile-ledger">
-							<div class="mobile-ledger__row">
-								<span class="mobile-ledger__k">Sector</span>
-								<span class="mobile-ledger__v">Adaptive Reuse</span>
-							</div>
-							<div class="mobile-ledger__row">
-								<span class="mobile-ledger__k">Gross Area</span>
-								<span class="mobile-ledger__v">28,800 SF</span>
-							</div>
-							<div class="mobile-ledger__row">
-								<span class="mobile-ledger__k">Schedule</span>
-								<span class="mobile-ledger__v">11 Months</span>
-							</div>
-							<div class="mobile-ledger__row">
-								<span class="mobile-ledger__k">Delivery</span>
-								<span class="mobile-ledger__v">CM at Risk</span>
+			<div class="mobile-bezel">
+				<div class="mobile-screen">
+					<div class="mobile-top">
+						<span class="mobile-top__brand">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<rect x="2" y="2" width="20" height="20"/>
+								<line x1="2" y1="14" x2="22" y2="14"/>
+								<line x1="12" y1="2" x2="12" y2="22"/>
+								<rect x="14" y="4" width="6" height="8" fill="#C24B22" stroke="none"/>
+							</svg>
+							Alder &amp; Stone
+						</span>
+						<span class="mobile-top__meta">390 PX · AS_PROJECT</span>
+					</div>
+
+					<div class="mobile-photo">
+						<img src="./assets/alder-stone-interior.jpg" width="1264" height="848" alt="Adaptive-reuse timber and exposed steel commercial office interior">
+					</div>
+
+					<div class="mobile-body">
+						<div>
+							<div class="mobile-eyebrow">AS-2025-14 · Adaptive Reuse</div>
+							<div class="mobile-title">Roosevelt Mill Timber Pavilion</div>
+							<p class="mobile-sub">Seismic upgrade and cantilevered oak mezzanine inside a 1954 brick warehouse shell.</p>
+							<div class="mobile-ledger">
+								<div class="mobile-ledger__row">
+									<span class="mobile-ledger__k">Sector</span>
+									<span class="mobile-ledger__v">Adaptive Reuse</span>
+								</div>
+								<div class="mobile-ledger__row">
+									<span class="mobile-ledger__k">Gross Area</span>
+									<span class="mobile-ledger__v">28,800 SF</span>
+								</div>
+								<div class="mobile-ledger__row">
+									<span class="mobile-ledger__k">Schedule</span>
+									<span class="mobile-ledger__v">11 Months</span>
+								</div>
+								<div class="mobile-ledger__row">
+									<span class="mobile-ledger__k">Delivery</span>
+									<span class="mobile-ledger__v">CM at Risk</span>
+								</div>
 							</div>
 						</div>
+						<div class="mobile-cta">Inspect Spec Ledger</div>
 					</div>
-					<div class="mobile-cta">Inspect Spec Ledger</div>
 				</div>
 			</div>
 		</section>
-
-		<footer class="foot-ledger">
-			<div class="foot-cell">
-				<div class="foot-cell__title">Zero WPBakery</div>
-				<div class="foot-cell__desc">Clean native Gutenberg blocks with zero page-builder shortcode debt.</div>
-			</div>
-			<div class="foot-cell">
-				<div class="foot-cell__title">theme.json v3 Tokens</div>
-				<div class="foot-cell__desc">Locked palette, fluid typography scale, and sharp 2px architectural geometry.</div>
-			</div>
-			<div class="foot-cell">
-				<div class="foot-cell__title">Conditional Motion JS</div>
-				<div class="foot-cell__desc">Subtle reveal script loads only on views containing motion blocks.</div>
-			</div>
-			<div class="foot-cell">
-				<div class="foot-cell__title">Reduced-Motion Safe</div>
-				<div class="foot-cell__desc">Strictly honors prefers-reduced-motion; content stays visible by default.</div>
-			</div>
-		</footer>
 	</main>
 </body>
 </html>
